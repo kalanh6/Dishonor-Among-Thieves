@@ -1,5 +1,6 @@
 //using Unity.VisualScripting;
 //using UnityEditor.Experimental.GraphView;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 //using static UnityEditor.Searcher.SearcherWindow.Alignment;
@@ -80,7 +81,7 @@ public class PlayerScript : MonoBehaviour
             // mouse clicked on a square to attack a player
             if (hit.collider.CompareTag("boardSquare"))
             {
-                if(playerManager.CheckSpecialAttack(hit.collider.GetComponent<TileScript>().row, hit.collider.GetComponent<TileScript>().column)){
+                if(playerManager.CheckSpecialAttack(hit.collider.GetComponent<TileScript>().row, hit.collider.GetComponent<TileScript>().column, 2)){
                     isSpecialAttacking = false;
                     hasAttacked = true;
                 }
@@ -150,13 +151,13 @@ public class PlayerScript : MonoBehaviour
                     hasAttacked = true;
                     for (int i = 0; i < chargeGroup.Length; i++)
                     {
-                        chargeGroup[i].transform.position = new Vector3(-9.6544f, 2, -2f);
+                        chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);
                     }
                     hit.collider.GetComponent<TileScript>().Hover(false);
 
                     
 
-                    if (!(playerManager.CheckSquare(hit.collider.GetComponent<TileScript>().row, hit.collider.GetComponent<TileScript>().column, true)))
+                    if (!(playerManager.CheckIfOccupied(hit.collider.GetComponent<TileScript>().row, hit.collider.GetComponent<TileScript>().column)))
                     {
                         nextPosition = hit.collider.gameObject.transform.position;
                         nextPosition.z = -4;
@@ -167,62 +168,97 @@ public class PlayerScript : MonoBehaviour
                         previousColumn = column;
                         row = checkRow;
                         column = checkColumn;
-                    }*/
-                    else
+                    }
+                    //Debug.Log("Im here moving away from player");
+                    distanceRow = row - checkRow;
+                    distanceColumn = column - checkColumn;
+                    int timesMoved = 0;
+                    //Debug.Log(distanceRow);
+                    //Debug.Log(distanceColumn);
+                    while (playerManager.CheckIfOccupied(checkRow, checkColumn))
                     {
-                        Debug.Log("Im here moving away from player");
-                        distanceRow = row - checkRow;
-                        distanceColumn = column - checkColumn;
-                        Debug.Log(distanceRow);
-                        Debug.Log(distanceColumn);
-
+                        Debug.Log("Check Row: " + checkRow);
+                        Debug.Log("Check Column: " + checkColumn);
+                        Debug.Log("Row: " + row + " Column: " + column);
                         if (distanceRow > 0)
                         {
-                            nextPosition = hit.collider.gameObject.transform.position;
-                            nextPosition.y += -0.6896f;
-                            nextPosition.z = -4;
+                            //nextPosition = hit.collider.gameObject.transform.position;
+                            //nextPosition.y += -0.6896f;
+                            //nextPosition.z = -4;
 
-                            transform.position = nextPosition;
+                            //transform.position = nextPosition;
 
-                            row = checkRow + 1;
-                            column = checkColumn;
+                            //row = checkRow + 1;
+                            checkRow += 1;
+                            timesMoved--;
+                            //column = checkColumn;
                         }
                         else if (distanceRow < 0)
                         {
-                            nextPosition = hit.collider.gameObject.transform.position;
-                            nextPosition.y += 0.6896f;
-                            nextPosition.z = -4;
-
-                            transform.position = nextPosition;
-
-                            row = checkRow - 1;
-                            column = checkColumn;
+                            //nextPosition = hit.collider.gameObject.transform.position;
+                            //nextPosition.y += 0.6896f;
+                            //nextPosition.z = -4;
+                            //
+                            //transform.position = nextPosition;
+                            
+                            //row = checkRow - 1;
+                            checkRow -= 1;
+                            timesMoved++;
+                            //column = checkColumn;
                         }
                         else if (distanceColumn > 0)
                         {
-                            nextPosition = hit.collider.gameObject.transform.position;
-                            nextPosition.x += 0.6896f;
-                            nextPosition.z = -4;
-
-                            transform.position = nextPosition;
-
-                            row = checkRow;
-                            column = checkColumn + 1;
+                            //nextPosition = hit.collider.gameObject.transform.position;
+                            //nextPosition.x += 0.6896f;
+                            //nextPosition.z = -4;
+                            //
+                            //transform.position = nextPosition;
+                            //
+                            //row = checkRow;
+                            //column = checkColumn + 1;
+                            checkColumn += 1;
+                            timesMoved++;
                         }
                         else if (distanceColumn < 0)
                         {
-                            nextPosition = hit.collider.gameObject.transform.position;
-                            nextPosition.y += -0.6896f;
-                            nextPosition.z = -4;
-
-                            transform.position = nextPosition;
-
-                            row = checkRow;
-                            column = checkColumn - 1;
+                            //nextPosition = hit.collider.gameObject.transform.position;
+                            //nextPosition.x += -0.6896f;
+                            //nextPosition.z = -4;
+                            //
+                            //transform.position = nextPosition;
+                            //
+                            //row = checkRow;
+                            //column = checkColumn - 1;
+                            checkColumn -= 1;
+                            timesMoved--;
                         }
-
+                        Debug.Log("Times Moved: " + timesMoved);
+                        Debug.Log(playerManager.CheckIfOccupied(checkRow, checkColumn));
+                        Debug.Log("-----------------------------------------------------------------------------");
                     }
-                    
+
+                    if (distanceRow != 0)
+                    {
+                        nextPosition = hit.collider.gameObject.transform.position;
+                        nextPosition.y += (0.6896f * timesMoved);
+                        nextPosition.z = -4;
+
+                        transform.position = nextPosition;
+                    }
+                    else if (distanceColumn != 0)
+                    {
+                        nextPosition = hit.collider.gameObject.transform.position;
+                        nextPosition.x += (0.6896f * timesMoved);
+                        nextPosition.z = -4;
+
+                        transform.position = nextPosition;
+                    }
+                    row = checkRow;
+                    column = checkColumn;
+                    Debug.Log("Row: " + row + " Column: " + column);
+                    Debug.Log("X: " + transform.position.x);
+                    Debug.Log("Y: " + transform.position.y);
+
                 }
                 else
                 {
@@ -231,59 +267,59 @@ public class PlayerScript : MonoBehaviour
                     Debug.Log("Didnt hit a player square");
                 }
 
-                int counter = 1;
-                while (counter < 3)
-                {
-                    distanceRow = previousRow - checkRow;
-                    distanceColumn = previousColumn - checkColumn;
-                    Debug.Log("Row " + row);
-                    Debug.Log("Column " + column);
-                    Vector3 nextPosition;
-                    if (distanceRow > 0)
-                    {
-                        nextPosition = hit.collider.gameObject.transform.position;
-                        nextPosition.y += -0.6896f;
-                        nextPosition.z = -4;
+                //int counter = 1;
+                //while (counter < 3)
+                //{
+                //    distanceRow = previousRow - checkRow;
+                //    distanceColumn = previousColumn - checkColumn;
+                //    Debug.Log("Row " + row);
+                //    Debug.Log("Column " + column);
+                //    Vector3 nextPosition;
+                //    if (distanceRow > 0)
+                //    {
+                //        nextPosition = hit.collider.gameObject.transform.position;
+                //        nextPosition.y += -0.6896f;
+                //        nextPosition.z = -4;
 
-                        transform.position = nextPosition;
+                //        transform.position = nextPosition;
 
-                        row += 1;
+                //        row += 1;
 
-                    }
-                    else if (distanceRow < 0)
-                    {
-                        nextPosition = hit.collider.gameObject.transform.position;
-                        nextPosition.y += 0.6896f;
-                        nextPosition.z = -4;
+                //    }
+                //    else if (distanceRow < 0)
+                //    {
+                //        nextPosition = hit.collider.gameObject.transform.position;
+                //        nextPosition.y += 0.6896f;
+                //        nextPosition.z = -4;
 
-                        transform.position = nextPosition;
+                //        transform.position = nextPosition;
 
-                        row -= 1;
+                //        row -= 1;
 
-                    }
-                    else if (distanceColumn > 0)
-                    {
-                        nextPosition = hit.collider.gameObject.transform.position;
-                        nextPosition.x += -0.6896f;
-                        nextPosition.z = -4;
+                //    }
+                //    else if (distanceColumn > 0)
+                //    {
+                //        nextPosition = hit.collider.gameObject.transform.position;
+                //        nextPosition.x += -0.6896f;
+                //        nextPosition.z = -4;
 
-                        transform.position = nextPosition;
+                //        transform.position = nextPosition;
 
-                        column += 1;
-                    }
-                    else if (distanceColumn < 0)
-                    {
-                        nextPosition = hit.collider.gameObject.transform.position;
-                        nextPosition.x += 0.6896f;
-                        nextPosition.z = -4;
+                //        column += 1;
+                //    }
+                //    else if (distanceColumn < 0)
+                //    {
+                //        nextPosition = hit.collider.gameObject.transform.position;
+                //        nextPosition.x += 0.6896f;
+                //        nextPosition.z = -4;
 
-                        transform.position = nextPosition;
+                //        transform.position = nextPosition;
 
 
-                        column -= 1;
-                    }
-                    counter += 1;
-                }
+                //        column -= 1;
+                //    }
+                //    counter += 1;
+                //}
                 Debug.Log("Row " + row);
                 Debug.Log("Column " + column);
             }
@@ -303,7 +339,7 @@ public class PlayerScript : MonoBehaviour
             {
                 if(hit.collider.GetComponent<TileScript>().isBossSquare){
                     if(playerManager.players.Length > 1){
-                        playerManager.CheckSpecialAttackHeal();
+                        playerManager.CheckSpecialAttackHeal(2);
                         isSpecialAttacking = false;
                         hasAttacked = true;
                     }
@@ -504,14 +540,14 @@ public class PlayerScript : MonoBehaviour
                 else
                 {
                     Debug.Log("reset aoe group inside");
-                    AOEgroup.transform.position = new Vector3(-10, 0, -2f);
+                    AOEgroup.transform.position = new Vector3(-18.9648f, 0, -2f);
                     hit.collider.GetComponent<TileScript>().Hover(false);
                 }
             }
             else
             {
                 Debug.Log("reset aoe group outside");
-                AOEgroup.transform.position = new Vector3(-10, 0, -2f);
+                AOEgroup.transform.position = new Vector3(-18.9648f, 0, -2f);
                 hit.collider.GetComponent<TileScript>().Hover(false);
             }
         }
@@ -608,14 +644,17 @@ public class PlayerScript : MonoBehaviour
                 {
                     for (int i = Mathf.Abs(distance); i < 5; i++)
                     {
-                        chargeGroup[i].transform.position = new Vector3(-9.6544f, 2, -2f);
+                        chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);
                     }
                 }
             }
             else
             {
                 Debug.Log("reset charge group");
-                AOEgroup.transform.position = new Vector3(-9.6544f, 2, -2f);
+                for (int i = 0; i < 5; i++)
+                {
+                    chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);
+                }
                 hit.collider.GetComponent<TileScript>().Hover(false);
             }
         }

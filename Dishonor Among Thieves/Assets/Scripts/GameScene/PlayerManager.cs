@@ -65,6 +65,14 @@ public class PlayerManager : MonoBehaviour
     //Animation variables
     public Animator currentAnimator;
 
+    //damage log variables
+    private string[] opponentsHit = new string[4];
+    private int hitBoss = 0;
+    private bool hitPlayers = false;
+
+    // changing how the camera moves
+    public bool moveCamera = false;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -89,7 +97,10 @@ public class PlayerManager : MonoBehaviour
     // from turn man
     public void LateUpdate()
     {
-        MoveCamera();
+        if (!(Mouse.current.rightButton.isPressed))
+        {
+            MoveCamera();
+        }
     }
 
     // Update is called once per frame
@@ -220,7 +231,7 @@ public class PlayerManager : MonoBehaviour
 
             currentPlayerScript.isTargeting = false;
             currentPlayerScript.isSpecialAttacking = false;
-            currentPlayerScript.AOEgroup.transform.position = new Vector3(-10, 0, -2f);
+            currentPlayerScript.AOEgroup.transform.position = new Vector3(-18.9648f, 0, -2f);
         }
         // turn off targeting if player hit the move button again before moving
         //else
@@ -272,9 +283,9 @@ public class PlayerManager : MonoBehaviour
             {
                 if(!player.hasBeenAttacked)
                 {
-                    Debug.Log(player.health + " hp now");
+                    //Debug.Log(player.health + " hp now");
                     player.health -= damage;
-                    Debug.Log(player.health + " hp now");
+                    //Debug.Log(player.health + " hp now");
                     returnBool = true;
                     player.hasBeenAttacked = true;
                     if(!isBoss){
@@ -316,6 +327,10 @@ public class PlayerManager : MonoBehaviour
                 return true;
             }
         }
+        if (aRow == bRow && aCol == bCol)
+        {
+            return true;
+        }
         return false;
     }
 
@@ -343,7 +358,7 @@ public class PlayerManager : MonoBehaviour
         return returnBool;
     }
 
-    public bool CheckSpecialAttack(int sRow, int sCol){
+    public bool CheckSpecialAttack(int sRow, int sCol, int damage){
         int distance = 0;
         string dir = "";
         bool isVertical = false;
@@ -375,7 +390,7 @@ public class PlayerManager : MonoBehaviour
                 dir = "right";
             }
         }
-        Debug.Log($"Special {dir} for {Mathf.Abs(distance)} squares");
+        //Debug.Log($"Special {dir} for {Mathf.Abs(distance)} squares");
         //player check
         for(int i = 0; i < playerCount; i++){
             player = players[i].GetComponent<PlayerScript>();
@@ -386,38 +401,50 @@ public class PlayerManager : MonoBehaviour
             switch(dir){
                 case "left":
                     if(player.column - currentPlayerScript.column >= distance && player.row == currentPlayerScript.row){
-                        player.health -= 2;
+                        player.health -= damage;
                         CheckDeath(i);
-                        Debug.Log($"Player {i+1} hit by special");
-                        damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
+                        //Debug.Log($"Player {i+1} hit by special");
+                        //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
                         returnBool = true;
+
+                        opponentsHit[i] = i.ToString();
+                        hitPlayers = true;
                     }
                 break;
                 case "right":
                     if(player.column - currentPlayerScript.column <= distance && player.row == currentPlayerScript.row){
-                        player.health -= 2;
+                        player.health -= damage;
                         CheckDeath(i);
-                        Debug.Log($"Player {i+1} hit by special");
-                        damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
+                        //Debug.Log($"Player {i+1} hit by special");
+                        //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
                         returnBool = true;
+
+                        opponentsHit[i] = i.ToString();
+                        hitPlayers = true;
                     }
                 break;
                 case "up":
                     if(player.row - currentPlayerScript.row >= distance && player.column == currentPlayerScript.column){
-                        player.health -= 2;
+                        player.health -= damage;
                         CheckDeath(i);
-                        Debug.Log($"Player {i+1} hit by special");
-                        damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
+                        //Debug.Log($"Player {i+1} hit by special");
+                        //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
                         returnBool = true;
+
+                        opponentsHit[i] = i.ToString();
+                        hitPlayers = true;
                     }
                 break;
                 case "down":
                     if(player.row - currentPlayerScript.row <= distance && player.column == currentPlayerScript.column){
-                        player.health -= 2;
+                        player.health -= damage;
                         CheckDeath(i);
-                        Debug.Log($"Player {i+1} hit by special");
-                        damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
+                        //Debug.Log($"Player {i+1} hit by special");
+                        //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
                         returnBool = true;
+
+                        opponentsHit[i] = i.ToString();
+                        hitPlayers = true;
                     }
                 break;
                 default:
@@ -431,35 +458,43 @@ public class PlayerManager : MonoBehaviour
                 switch(dir){
                     case "left":
                         if(boss.columns[j] - currentPlayerScript.column >= distance && boss.rows[k] == currentPlayerScript.row){
-                            boss.hp -= 2; 
+                            boss.hp -= damage; 
                             CheckDeath(4);
-                            Debug.Log($"Boss hit by special");
+                            //Debug.Log($"Boss hit by special");
                             returnBool = true;
+
+                            hitBoss += 1;
                         }
                     break;
                     case "right":
                         if(boss.columns[j] - currentPlayerScript.column <= distance && boss.rows[k] == currentPlayerScript.row){
-                            boss.hp -= 2; 
+                            boss.hp -= damage; 
                             CheckDeath(4);
                             //TEST THIS
-                            Debug.Log($"Boss hit by special");
+                            //Debug.Log($"Boss hit by special");
                             returnBool = true;
+
+                            hitBoss += 1;
                         }
                     break;
                     case "up":
                         if(boss.rows[k] - currentPlayerScript.row >= distance && boss.columns[j] == currentPlayerScript.column){
-                            boss.hp -= 2; 
+                            boss.hp -= damage; 
                             CheckDeath(4);
-                            Debug.Log($"Boss hit by special");
+                            //Debug.Log($"Boss hit by special");
                             returnBool = true;
+
+                            hitBoss += 1;
                         }
                     break;
                     case "down":
                         if(boss.rows[k] - currentPlayerScript.row <= distance && boss.columns[j] == currentPlayerScript.column){
-                            boss.hp -= 2;
+                            boss.hp -= damage;
                             CheckDeath(4); 
-                            Debug.Log($"Boss hit by special");
+                            //Debug.Log($"Boss hit by special");
                             returnBool = true;
+
+                            hitBoss += 1;
                         }
                     break;
                     default:
@@ -472,6 +507,8 @@ public class PlayerManager : MonoBehaviour
             currentPlayerScript.specialCooldown = 3;
             currentAnimator.SetTrigger("Special");
         }
+
+        SetDamageLogText(damage);
         return returnBool;
     }
 
@@ -484,30 +521,27 @@ public class PlayerManager : MonoBehaviour
         // didnt hit a close enough square to self
         if (distanceAllowed - Mathf.Abs(playerCol - sCol) - Mathf.Abs(playerRow - sRow) < 0)
         {
-            Debug.Log("Clicked bad square");
+            //Debug.Log("Clicked bad square");
             return false;
         }
 
-        Debug.Log("Clicked good square");
+        //Debug.Log("Clicked good square");
 
 
         // checks all players to be next to clicked square
         for (int i = 0; i < playerCount; i++)
         {
-            // dont hit yourself - (could turn this part off for a bit more strategy)
             PlayerScript player = players[i].GetComponent<PlayerScript>();
-            //if (i == playerIndex)
-            //{
-            //    continue;
-            //}
 
             // hit a player
             if (CheckCardinalMath(sRow, sCol, player.row, player.column))
             {
-                damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + damage + " damage.";
                 player.health -= damage;
                 CheckDeath(i);
                 returnBool = true;
+
+                opponentsHit[i] = i.ToString();
+                hitPlayers = true;
             }
         }
 
@@ -516,14 +550,15 @@ public class PlayerManager : MonoBehaviour
         {
             for (int j = 0; j < boss.columns.Length; j++)
             {
-                if (CheckCardinalMath(sRow, sCol, boss.rows[i], boss.columns[i]))
+                if (CheckCardinalMath(sRow, sCol, boss.rows[i], boss.columns[j]))
                 {
-                    Debug.Log($"Boss Hit at {boss.hp} health");
-                    boss.hp -= 1;
+                    //Debug.Log($"Boss Hit at {boss.hp} health");
+                    boss.hp -= damage;
                     CheckDeath(4);
-                    damageLog.text = "Player " + (playerIndex + 1) + " attacked the Boss for 1 damage.";
-                    Debug.Log($"Boss is now at {boss.hp} health");
+                   // Debug.Log($"Boss is now at {boss.hp} health");
                     returnBool = true;
+
+                    hitBoss += 1;
                 }
             }
         }
@@ -535,6 +570,8 @@ public class PlayerManager : MonoBehaviour
             currentPlayerScript.specialCooldown = 3;
             currentAnimator.SetTrigger("Special");
         }
+
+        SetDamageLogText(damage);
         return returnBool;
     }
     public bool CheckSpecialAttackTank(int sRow, int sCol, int distanceAllowed, int damage)
@@ -549,22 +586,24 @@ public class PlayerManager : MonoBehaviour
         int playerRow = currentPlayerScript.row;
         int playerCol = currentPlayerScript.column;
 
+        #region CheckDistance
         // checking for distance it moves
         // if too far it doesnt begin moving
         if (!(sRow == currentPlayerScript.row || sCol == currentPlayerScript.column))
         {
-            Debug.Log("Clicked bad square");
+            //Debug.Log("Clicked bad square");
             return false;
         }
         if (sRow == currentPlayerScript.row && sCol == currentPlayerScript.column)
         {
-            Debug.Log("Clicked bad square");
+            //Debug.Log("Clicked bad square");
             return false;
         }
 
         // good distance -> start charging
-        Debug.Log("Clicked good square");
-
+        //Debug.Log("Clicked good square");
+        #endregion
+        #region Check direction
         int distance = 0;
         string dir = "";
         bool isVertical = false;
@@ -591,6 +630,8 @@ public class PlayerManager : MonoBehaviour
                 if (sRow == 0)
                 {
                     currentPlayerScript.health -= damage;
+                    opponentsHit[playerIndex] = playerIndex.ToString();
+                    hitPlayers = true;
                 }
             }
             else
@@ -601,6 +642,8 @@ public class PlayerManager : MonoBehaviour
                 if (sRow == 8)
                 {
                     currentPlayerScript.health -= damage;
+                    opponentsHit[playerIndex] = playerIndex.ToString();
+                    hitPlayers = true;
                 }
             }
         }
@@ -615,6 +658,8 @@ public class PlayerManager : MonoBehaviour
                 if (sCol == 0)
                 {
                     currentPlayerScript.health -= damage;
+                    opponentsHit[playerIndex] = playerIndex.ToString();
+                    hitPlayers = true;
                 }
             }
             else
@@ -625,11 +670,11 @@ public class PlayerManager : MonoBehaviour
                 if (sCol == 8)
                 {
                     currentPlayerScript.health -= damage;
+                    opponentsHit[playerIndex] = playerIndex.ToString();
+                    hitPlayers = true;
                 }
             }
         }
-
-        
 
         // checks all players to be next to clicked square
         for (int i = 0; i < playerCount; i++)
@@ -654,6 +699,8 @@ public class PlayerManager : MonoBehaviour
                         {
                             CheckDeath(i);
                             player.health -= damage;
+                            opponentsHit[i] = i.ToString();
+                            hitPlayers = true;
                         }
                     }
 
@@ -664,6 +711,8 @@ public class PlayerManager : MonoBehaviour
                         {
                             player.health -= damage;
                             CheckDeath(i);
+                            opponentsHit[i] = i.ToString();
+                            hitPlayers = true;
                         }
                     }
                 }
@@ -685,6 +734,8 @@ public class PlayerManager : MonoBehaviour
                         {
                             player.health -= damage;
                             CheckDeath(i);
+                            opponentsHit[i] = i.ToString();
+                            hitPlayers = true;
                         }
                     }
 
@@ -695,6 +746,8 @@ public class PlayerManager : MonoBehaviour
                         {
                             player.health -= damage;
                             CheckDeath(i);
+                            opponentsHit[i] = i.ToString();
+                            hitPlayers = true;
                         }
                     }
                 }
@@ -715,6 +768,7 @@ public class PlayerManager : MonoBehaviour
                         {
                             boss.hp -= damage;
                             CheckDeath(4);
+                            hitBoss += 1;
                         }
                     }
 
@@ -725,6 +779,7 @@ public class PlayerManager : MonoBehaviour
                         {
                             boss.hp -= damage;
                             CheckDeath(4);
+                            hitBoss += 1;
                         }
                     }
                 }
@@ -743,6 +798,7 @@ public class PlayerManager : MonoBehaviour
                         {
                             boss.hp -= damage;
                             CheckDeath(4);
+                            hitBoss += 1;
                         }
                     }
 
@@ -753,20 +809,22 @@ public class PlayerManager : MonoBehaviour
                         {
                             boss.hp -= damage;
                             CheckDeath(4);
+                            hitBoss += 1;
                         }
                     }
                 }
             }
         }
-
+        #endregion
         //Show the players what took damage
         UpdateHealthBars();
-        currentPlayerScript.specialCooldown = 3;
+        currentPlayerScript.specialCooldown = 0;
         currentAnimator.SetTrigger("Special");
+        SetDamageLogText(damage);
         return true;
     }
 
-    public void CheckSpecialAttackHeal(){
+    public void CheckSpecialAttackHeal(int damage){
         int bossGiveBack; // 1 per player. Damage each player for 2
         PlayerScript player;
         for(int i = 0; i < playerCount; i++){
@@ -777,21 +835,26 @@ public class PlayerManager : MonoBehaviour
             if(player.health <= 0){
                 continue;
             }
-            Debug.Log($"Healing boss and attacking Player {i+1}");
-            player.health -= 2;
+            //Debug.Log($"Healing boss and attacking Player {i+1}");
+            player.health -= damage;
             CheckDeath(i);
-            boss.hp += 1;
+            boss.hp += Mathf.Abs(damage / 2);
+
+            opponentsHit[i] = i.ToString();
+            hitPlayers = true;
+            hitBoss = Mathf.Abs(damage / 2);
         }
-        currentPlayerScript.health += 2;
+        currentPlayerScript.health += damage;
         UpdateHealthBars();
         currentPlayerScript.specialCooldown = 3;
         currentAnimator.SetTrigger("Special");
+        SetDamageLogText(damage);
     }
 
     public bool CheckSquare(int row, int column, bool moving)
     {
         if(moving){
-            Debug.Log($"Trying to move from {currentPlayerScript.row}, {currentPlayerScript.column} to {row}, {column}");
+            //Debug.Log($"Trying to move from {currentPlayerScript.row}, {currentPlayerScript.column} to {row}, {column}");
         }
         if(currentPlayerScript.isTargeting){
             //Debug.Log(row + " " + column);
@@ -827,9 +890,9 @@ public class PlayerManager : MonoBehaviour
             }
         }
         if(currentPlayerScript.isSpecialAttacking){
-            Debug.Log("check square");
+            //Debug.Log("check square");
             if(currentPlayerScript.column == column && currentPlayerScript.row == row){
-                Debug.Log("check self");
+                //Debug.Log("check self");
                 return false;
             }
             switch (playerIndex)
@@ -848,7 +911,7 @@ public class PlayerManager : MonoBehaviour
                     break;
                 case 1:
                 case 3:
-                    Debug.Log("got to player index 1/3");
+                    //Debug.Log("got to player index 1/3");
                     //the 5 is distance allowed (didnt feel like moving it
                     if ((2 - Mathf.Abs(currentPlayerScript.column - column) - Mathf.Abs(currentPlayerScript.row - row)) >= 0)
                     {
@@ -940,21 +1003,13 @@ public class PlayerManager : MonoBehaviour
 
         if (players[playerIndex].GetComponent<PlayerScript>().health <= 0)
         {
-<<<<<<< HEAD
-            //Vector3 moveBehind = new Vector3(players[playerIndex].transform.position.x, players[playerIndex].transform.position.y, 5);
-            //players[playerIndex].transform.position = moveBehind;
 
-            ////make them never hit again by anything
-            //players[playerIndex].GetComponent<PlayerScript>().row = -2;
-            //players[playerIndex].GetComponent<PlayerScript>().column = -2;
-=======
             Vector3 moveBehind = new Vector3(players[playerIndex].transform.position.x, players[playerIndex].transform.position.y, 5);
             players[playerIndex].transform.position = moveBehind;
             
             //make them never hit again by anything
             players[playerIndex].GetComponent<PlayerScript>().row = -2;
             players[playerIndex].GetComponent<PlayerScript>().column = -2;
->>>>>>> fef2ce846c9db09048067fec403c15bb81a72c0a
 
             if (playersAlive > 0)
             {
@@ -994,26 +1049,29 @@ public class PlayerManager : MonoBehaviour
 
     private void MoveCamera()
     {
-        Vector3 playerPosition = new Vector3(players[playerIndex].transform.position.x, players[playerIndex].transform.position.y, -10);
-        Vector3 bossPosition = new Vector3(boss.gameObject.transform.position.x, boss.gameObject.transform.position.y, -10);
-        //Vector3 offset = new Vector3(offsetValue, 0, 0);
         
-        float width = canvasUI.GetComponent<RectTransform>().rect.width;
+            Vector3 playerPosition = new Vector3(players[playerIndex].transform.position.x,players[playerIndex].transform.position.y, -10);
+            Vector3 bossPosition = new Vector3(3, 3, -10);
+            //Vector3 offset = new Vector3(offsetValue, 0, 0);
 
-        //left side
-        if (playerPosition.x < bossPosition.x)
-        {
-            Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, (playerPosition + 2 * bossPosition) / 3.0f, 5f * Time.deltaTime);
+            //float width = canvasUI.GetComponent<RectTransform>().rect.width;
 
-            actionBarGroup.transform.position = new Vector3(canvasUI.transform.position.x - (width), actionBarGroup.transform.position.y, actionBarGroup.transform.position.z);
+            //left side
+            if (playerPosition.x < bossPosition.x)
+            {
+                Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, (playerPosition + 2 * bossPosition) / 3.0f, 5f * Time.deltaTime);
+
+                //actionBarGroup.transform.position = new Vector3(canvasUI.transform.position.x - (width), actionBarGroup.transform.position.y, actionBarGroup.transform.position.z);
+            }
+            //right side
+            else
+            {
+                Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, (playerPosition + 2 * bossPosition) / 3.0f, 5f * Time.deltaTime);
+
+                //actionBarGroup.transform.position = new Vector3(canvasUI.transform.position.x + (width), actionBarGroup.transform.position.y, actionBarGroup.transform.position.z);
         }
-        //right side
-        else
-        {
-            Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, (playerPosition + 2 * bossPosition) / 3.0f, 5f * Time.deltaTime);
 
-            actionBarGroup.transform.position = new Vector3(canvasUI.transform.position.x + (width), actionBarGroup.transform.position.y, actionBarGroup.transform.position.z);
-        }
+        //Camera.main.transform.position = new Vector3(4.75f, 2.94f, -10);
     }
 
     /// <summary>
@@ -1037,6 +1095,38 @@ public class PlayerManager : MonoBehaviour
         }
         return false;
     }
+    public bool CheckIfOccupied(int aRow, int aCol)
+    {
+        PlayerScript player;
+        //check player occupying a square
+        for (int i = 0; i < 4; i++)
+        {
+            if (i == 2)
+            {
+                continue;
+            }
+
+            player = players[i].GetComponent<PlayerScript>();
+            if (player.row == aRow && player.column == aCol)
+            {
+                return true;
+            }
+        }
+
+        for (int i = 0; i < boss.columns.Length; i++)
+        {
+            for (int j = 0; j < boss.rows.Length; j++)
+            {
+                if (boss.rows[j] == aRow && boss.columns[i] == aCol)
+                {
+                    return true;
+                }
+            }
+                
+        }
+
+        return false;
+    }
 
     public void CheckDeath(int playerHitIndex){
         if(playerHitIndex == 4){
@@ -1051,6 +1141,45 @@ public class PlayerManager : MonoBehaviour
                 Debug.Log($"Player {playerIndex} killed Player {playerHitIndex} for 5 points");
                 gameManager.AddPoints(5, playerIndex);
             }
+        }
+    }
+
+    /// <summary>
+    /// damage log uses array, bool for hit players, and an integer for how many squares of the boss the attack hit.
+    /// Each check for hit adds to the array which player number was hit
+    /// hit players becomes true with hitting any number of players
+    /// the boss number is how many squares (up to two) the boss was hit on
+    /// everything is reset after the text is added
+    /// </summary>
+    /// <param name="damage">the damage that each player/boss takes</param>
+    private void SetDamageLogText(int damage)
+    {
+        damageLog.text = "Player " + (playerIndex + 1) + " attacked";
+        for (int i = 0; i < 4; i++)
+        {
+            if (opponentsHit[i] == i.ToString())
+            {
+                damageLog.text += " Player " + (i + 1) + " ";
+                opponentsHit[i] = "";
+            }
+            if (i == 3 && hitPlayers == true)
+            {
+                damageLog.text += "for " + damage + " damage.";
+            }
+        }
+        
+        if (hitBoss > 0)
+        {
+            if (playerIndex != 3)
+            {
+                damageLog.text += " The Boss takes " + (hitBoss * damage) + " damage.";
+            }
+            else
+            {
+                damageLog.text += " The Boss heals for " + (hitBoss) + ".";
+            }
+
+            hitBoss = 0;
         }
     }
 }
