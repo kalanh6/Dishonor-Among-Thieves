@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: b5b90eb70b7deb54da7c1cb4a164481f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8416022401756426465
+    second: 320BossAttack1_0
+  - first:
+      213: -2487029019730725630
+    second: 320BossAttack1_1
+  - first:
+      213: 3711925294706154096
+    second: 320BossAttack1_2
+  - first:
+      213: 225193944844188022
+    second: 320BossAttack1_3
+  - first:
+      213: 3050481078461082635
+    second: 320BossAttack1_4
+  - first:
+      213: 1548182989559112350
+    second: 320BossAttack1_5
+  - first:
+      213: -8742815322496616782
+    second: 320BossAttack1_6
+  - first:
+      213: -8095400880276446600
+    second: 320BossAttack1_7
+  - first:
+      213: -6933286603921969771
+    second: 320BossAttack1_8
+  - first:
+      213: -6102826535059368090
+    second: 320BossAttack1_9
+  - first:
+      213: -2346572398834684692
+    second: 320BossAttack1_10
+  - first:
+      213: 4153047598342848088
+    second: 320BossAttack1_11
+  - first:
+      213: -7897391578153839436
+    second: 320BossAttack1_12
+  - first:
+      213: 5428607994826895718
+    second: 320BossAttack1_13
+  - first:
+      213: -1631452074142066049
+    second: 320BossAttack1_14
+  - first:
+      213: 4891415165259623887
+    second: 320BossAttack1_15
+  - first:
+      213: 4574728769580333999
+    second: 320BossAttack1_16
+  - first:
+      213: 3824257393136134010
+    second: 320BossAttack1_17
+  - first:
+      213: 6945857123747539898
+    second: 320BossAttack1_18
+  - first:
+      213: 1883665816181541921
+    second: 320BossAttack1_19
+  - first:
+      213: -7696353253714079205
+    second: 320BossAttack1_20
+  - first:
+      213: -969259104081119976
+    second: 320BossAttack1_21
+  - first:
+      213: 6687035213617792010
+    second: 320BossAttack1_22
+  - first:
+      213: -8575307266677601694
+    second: 320BossAttack1_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 320BossAttack1_0
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f04913738443b80800000000000000
+      internalID: -8416022401756426465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_1
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 205bcdc884c4c7dd0800000000000000
+      internalID: -2487029019730725630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_2
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a5fbf8368638330800000000000000
+      internalID: 3711925294706154096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_3
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 679b10023bc002300800000000000000
+      internalID: 225193944844188022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_4
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c29b3f06c755a20800000000000000
+      internalID: 3050481078461082635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_5
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 143
+        width: 98
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9229f3f9304c7510800000000000000
+      internalID: 1548182989559112350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_6
+      rect:
+        serializedVersion: 2
+        x: 2447
+        y: 143
+        width: 98
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b63fbd19c74ba680800000000000000
+      internalID: -8742815322496616782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_7
+      rect:
+        serializedVersion: 2
+        x: 2831
+        y: 143
+        width: 98
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 872ecb86acb57af80800000000000000
+      internalID: -8095400880276446600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_8
+      rect:
+        serializedVersion: 2
+        x: 3215
+        y: 143
+        width: 98
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59da14f519408cf90800000000000000
+      internalID: -6933286603921969771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_9
+      rect:
+        serializedVersion: 2
+        x: 3599
+        y: 103
+        width: 146
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66755fbb9976e4ba0800000000000000
+      internalID: -6102826535059368090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_10
+      rect:
+        serializedVersion: 2
+        x: 3983
+        y: 103
+        width: 136
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cece8bff5dc4f6fd0800000000000000
+      internalID: -2346572398834684692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_11
+      rect:
+        serializedVersion: 2
+        x: 4367
+        y: 103
+        width: 98
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85eb38279c692a930800000000000000
+      internalID: 4153047598342848088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_12
+      rect:
+        serializedVersion: 2
+        x: 4703
+        y: 103
+        width: 180
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b49afba334d66290800000000000000
+      internalID: -7897391578153839436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_13
+      rect:
+        serializedVersion: 2
+        x: 5097
+        y: 103
+        width: 136
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661b084953a465b40800000000000000
+      internalID: 5428607994826895718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_14
+      rect:
+        serializedVersion: 2
+        x: 5519
+        y: 103
+        width: 98
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a10bc7bfaeb59e0800000000000000
+      internalID: -1631452074142066049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_15
+      rect:
+        serializedVersion: 2
+        x: 5868
+        y: 143
+        width: 133
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd224e4d2cc1e340800000000000000
+      internalID: 4891415165259623887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_16
+      rect:
+        serializedVersion: 2
+        x: 6281
+        y: 143
+        width: 104
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab7896f393bc7f30800000000000000
+      internalID: 4574728769580333999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_17
+      rect:
+        serializedVersion: 2
+        x: 6671
+        y: 143
+        width: 98
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a776a8756dd721530800000000000000
+      internalID: 3824257393136134010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_18
+      rect:
+        serializedVersion: 2
+        x: 7055
+        y: 143
+        width: 98
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abba699d044a46060800000000000000
+      internalID: 6945857123747539898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_19
+      rect:
+        serializedVersion: 2
+        x: 7439
+        y: 143
+        width: 98
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c0c096410242a10800000000000000
+      internalID: 1883665816181541921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_20
+      rect:
+        serializedVersion: 2
+        x: 7823
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1253762e7f013590800000000000000
+      internalID: -7696353253714079205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_21
+      rect:
+        serializedVersion: 2
+        x: 8207
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8157eedeaff7c82f0800000000000000
+      internalID: -969259104081119976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_22
+      rect:
+        serializedVersion: 2
+        x: 8591
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04873ce81f1dcc50800000000000000
+      internalID: 6687035213617792010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 320BossAttack1_23
+      rect:
+        serializedVersion: 2
+        x: 8975
+        y: 143
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a0bd199736ef880800000000000000
+      internalID: -8575307266677601694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      320BossAttack1_0: -8416022401756426465
+      320BossAttack1_1: -2487029019730725630
+      320BossAttack1_10: -2346572398834684692
+      320BossAttack1_11: 4153047598342848088
+      320BossAttack1_12: -7897391578153839436
+      320BossAttack1_13: 5428607994826895718
+      320BossAttack1_14: -1631452074142066049
+      320BossAttack1_15: 4891415165259623887
+      320BossAttack1_16: 4574728769580333999
+      320BossAttack1_17: 3824257393136134010
+      320BossAttack1_18: 6945857123747539898
+      320BossAttack1_19: 1883665816181541921
+      320BossAttack1_2: 3711925294706154096
+      320BossAttack1_20: -7696353253714079205
+      320BossAttack1_21: -969259104081119976
+      320BossAttack1_22: 6687035213617792010
+      320BossAttack1_23: -8575307266677601694
+      320BossAttack1_3: 225193944844188022
+      320BossAttack1_4: 3050481078461082635
+      320BossAttack1_5: 1548182989559112350
+      320BossAttack1_6: -8742815322496616782
+      320BossAttack1_7: -8095400880276446600
+      320BossAttack1_8: -6933286603921969771
+      320BossAttack1_9: -6102826535059368090
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
