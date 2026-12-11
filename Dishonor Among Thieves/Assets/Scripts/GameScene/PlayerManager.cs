@@ -906,7 +906,7 @@ public class PlayerManager : MonoBehaviour
                     {
                         return true;
                     }
-                    break;
+                    return false;
                 case 1:
                 case 3:
                     //Debug.Log("got to player index 1/3");
@@ -916,11 +916,7 @@ public class PlayerManager : MonoBehaviour
                         return true;
                     }
                     return false;
-                    
-                //case 2:
-                //    break;
-                //case 3:
-                //    break;
+
                 default:
                     break;
             }
