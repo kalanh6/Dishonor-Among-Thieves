@@ -186,6 +186,7 @@ public class PlayerManager : MonoBehaviour
             //gameManager.AddPoints(5, playerIndex);
             gameManager.playerWon = true;
             gameManager.playerWhoWon = playerIndex;
+            UpdateHealthBars();
             SceneManager.LoadScene("EndlessModeEnd");
         }
     }
@@ -288,7 +289,7 @@ public class PlayerManager : MonoBehaviour
                     player.hasBeenAttacked = true;
                     if(!isBoss){
                         damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + player.playerNumber + " for " + damage + "damage.";
-                        CheckDeath(i);
+                        //CheckDeath(i);
                     }
                     UpdateHealthBars();
                 }
@@ -400,7 +401,7 @@ public class PlayerManager : MonoBehaviour
                 case "left":
                     if(player.column - currentPlayerScript.column >= distance && player.row == currentPlayerScript.row){
                         player.health -= damage;
-                        CheckDeath(i);
+                        //checkDeath(i);
                         //Debug.Log($"Player {i+1} hit by special");
                         //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
                         returnBool = true;
@@ -412,7 +413,7 @@ public class PlayerManager : MonoBehaviour
                 case "right":
                     if(player.column - currentPlayerScript.column <= distance && player.row == currentPlayerScript.row){
                         player.health -= damage;
-                        CheckDeath(i);
+                        //CheckDeath(i);
                         //Debug.Log($"Player {i+1} hit by special");
                         //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
                         returnBool = true;
@@ -424,7 +425,7 @@ public class PlayerManager : MonoBehaviour
                 case "up":
                     if(player.row - currentPlayerScript.row >= distance && player.column == currentPlayerScript.column){
                         player.health -= damage;
-                        CheckDeath(i);
+                        //checkDeath(i);
                         //Debug.Log($"Player {i+1} hit by special");
                         //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
                         returnBool = true;
@@ -436,7 +437,7 @@ public class PlayerManager : MonoBehaviour
                 case "down":
                     if(player.row - currentPlayerScript.row <= distance && player.column == currentPlayerScript.column){
                         player.health -= damage;
-                        CheckDeath(i);
+                        //checkDeath(i);
                         //Debug.Log($"Player {i+1} hit by special");
                         //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
                         returnBool = true;
@@ -457,7 +458,7 @@ public class PlayerManager : MonoBehaviour
                     case "left":
                         if(boss.columns[j] - currentPlayerScript.column >= distance && boss.rows[k] == currentPlayerScript.row){
                             boss.hp -= damage; 
-                            CheckDeath(4);
+                            //checkDeath(4);
                             //Debug.Log($"Boss hit by special");
                             returnBool = true;
 
@@ -467,7 +468,7 @@ public class PlayerManager : MonoBehaviour
                     case "right":
                         if(boss.columns[j] - currentPlayerScript.column <= distance && boss.rows[k] == currentPlayerScript.row){
                             boss.hp -= damage; 
-                            CheckDeath(4);
+                            //CheckDeath(4);
                             //TEST THIS
                             //Debug.Log($"Boss hit by special");
                             returnBool = true;
@@ -478,7 +479,7 @@ public class PlayerManager : MonoBehaviour
                     case "up":
                         if(boss.rows[k] - currentPlayerScript.row >= distance && boss.columns[j] == currentPlayerScript.column){
                             boss.hp -= damage; 
-                            CheckDeath(4);
+                            //checkDeath(4);
                             //Debug.Log($"Boss hit by special");
                             returnBool = true;
 
@@ -488,7 +489,7 @@ public class PlayerManager : MonoBehaviour
                     case "down":
                         if(boss.rows[k] - currentPlayerScript.row <= distance && boss.columns[j] == currentPlayerScript.column){
                             boss.hp -= damage;
-                            CheckDeath(4); 
+                            //checkDeath(4); 
                             //Debug.Log($"Boss hit by special");
                             returnBool = true;
 
@@ -535,7 +536,7 @@ public class PlayerManager : MonoBehaviour
             if (CheckCardinalMath(sRow, sCol, player.row, player.column))
             {
                 player.health -= damage;
-                CheckDeath(i);
+                //checkDeath(i);
                 returnBool = true;
 
                 opponentsHit[i] = i.ToString();
@@ -552,7 +553,7 @@ public class PlayerManager : MonoBehaviour
                 {
                     //Debug.Log($"Boss Hit at {boss.hp} health");
                     boss.hp -= damage;
-                    CheckDeath(4);
+                    //checkDeath(4);
                    // Debug.Log($"Boss is now at {boss.hp} health");
                     returnBool = true;
 
@@ -630,6 +631,7 @@ public class PlayerManager : MonoBehaviour
                     currentPlayerScript.health -= damage;
                     opponentsHit[playerIndex] = playerIndex.ToString();
                     hitPlayers = true;
+                    //checkDeath(2);
                 }
             }
             else
@@ -642,6 +644,7 @@ public class PlayerManager : MonoBehaviour
                     currentPlayerScript.health -= damage;
                     opponentsHit[playerIndex] = playerIndex.ToString();
                     hitPlayers = true;
+                    //checkDeath(2);
                 }
             }
         }
@@ -658,6 +661,7 @@ public class PlayerManager : MonoBehaviour
                     currentPlayerScript.health -= damage;
                     opponentsHit[playerIndex] = playerIndex.ToString();
                     hitPlayers = true;
+                    //checkDeath(2);
                 }
             }
             else
@@ -670,6 +674,7 @@ public class PlayerManager : MonoBehaviour
                     currentPlayerScript.health -= damage;
                     opponentsHit[playerIndex] = playerIndex.ToString();
                     hitPlayers = true;
+                    //checkDeath(2);
                 }
             }
         }
@@ -695,7 +700,7 @@ public class PlayerManager : MonoBehaviour
                     {
                         if (CheckSquareBetween(player.row, sRow, currentPlayerScript.row))
                         {
-                            CheckDeath(i);
+                            //checkDeath(i);
                             player.health -= damage;
                             opponentsHit[i] = i.ToString();
                             hitPlayers = true;
@@ -708,7 +713,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(player.row, currentPlayerScript.row, sRow))
                         {
                             player.health -= damage;
-                            CheckDeath(i);
+                            //checkDeath(i);
                             opponentsHit[i] = i.ToString();
                             hitPlayers = true;
                         }
@@ -731,7 +736,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(player.column, sCol, currentPlayerScript.column))
                         {
                             player.health -= damage;
-                            CheckDeath(i);
+                            //checkDeath(i);
                             opponentsHit[i] = i.ToString();
                             hitPlayers = true;
                         }
@@ -743,7 +748,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(player.column, currentPlayerScript.column, sCol))
                         {
                             player.health -= damage;
-                            CheckDeath(i);
+                            //checkDeath(i);
                             opponentsHit[i] = i.ToString();
                             hitPlayers = true;
                         }
@@ -765,7 +770,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(boss.rows[i], sRow, currentPlayerScript.row))
                         {
                             boss.hp -= damage;
-                            CheckDeath(4);
+                            //checkDeath(4);
                             hitBoss += 1;
                         }
                     }
@@ -776,7 +781,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(boss.rows[i], currentPlayerScript.row, sRow))
                         {
                             boss.hp -= damage;
-                            CheckDeath(4);
+                            //checkDeath(4);
                             hitBoss += 1;
                         }
                     }
@@ -795,7 +800,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(boss.columns[i], sCol, currentPlayerScript.column))
                         {
                             boss.hp -= damage;
-                            CheckDeath(4);
+                            //checkDeath(4);
                             hitBoss += 1;
                         }
                     }
@@ -806,7 +811,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(boss.columns[i], currentPlayerScript.column, sCol))
                         {
                             boss.hp -= damage;
-                            CheckDeath(4);
+                            //checkDeath(4);
                             hitBoss += 1;
                         }
                     }
@@ -835,7 +840,7 @@ public class PlayerManager : MonoBehaviour
             }
             //Debug.Log($"Healing boss and attacking Player {i+1}");
             player.health -= damage;
-            CheckDeath(i);
+            //checkDeath(i);
             boss.hp += Mathf.Abs(damage / 2);
 
             opponentsHit[i] = i.ToString();
@@ -955,6 +960,9 @@ public class PlayerManager : MonoBehaviour
                 //make them never hit again by anything
                 players[i].GetComponent<PlayerScript>().row = -2;
                 players[i].GetComponent<PlayerScript>().column = -2;
+
+                CheckDeath(i);
+
                 // if (playerIndex != i)
                 // {
                 //     gameManager.AddPoints(5, playerIndex);
@@ -963,10 +971,13 @@ public class PlayerManager : MonoBehaviour
 
         }
         playersAlive = alive;
+
+        CheckDeath(4);
     }
 
     public void OnClickPass()
     {
+        UpdateHealthBars();
         healthBars[playerIndex].handleRect.GetComponent<Image>().color = Color.grey;
 
         currentAnimator.SetBool("Idle", false);
