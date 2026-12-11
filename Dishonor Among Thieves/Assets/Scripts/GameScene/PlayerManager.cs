@@ -288,7 +288,10 @@ public class PlayerManager : MonoBehaviour
                     returnBool = true;
                     player.hasBeenAttacked = true;
                     if(!isBoss){
-                        damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + player.playerNumber + " for " + damage + "damage.";
+                        opponentsHit[i] = i.ToString();
+                        hitPlayers = true;
+                        Debug.Log(i);
+                        //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + player.playerNumber + " for " + damage + "damage.";
                         //CheckDeath(i);
                     }
                     UpdateHealthBars();
@@ -296,8 +299,9 @@ public class PlayerManager : MonoBehaviour
             }
         }
         if(isBoss){
-        damageLog.text = "The Boss attacked all adjacent players";
+            hitBoss += 1;
         }
+        SetDamageLogText(damage);
         return returnBool;  
     }
 
@@ -1157,7 +1161,7 @@ public class PlayerManager : MonoBehaviour
     /// everything is reset after the text is added
     /// </summary>
     /// <param name="damage">the damage that each player/boss takes</param>
-    private void SetDamageLogText(int damage)
+    public void SetDamageLogText(int damage)
     {
         damageLog.text = "Player " + (playerIndex + 1) + " attacked";
         for (int i = 0; i < 4; i++)
