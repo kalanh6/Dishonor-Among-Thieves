@@ -413,7 +413,7 @@ public class PlayerScript : MonoBehaviour
         Debug.Log("CheckingBossAttack");
         for(int i = 0; i < boss.rows.Length; i++){
             for(int j = 0; j < boss.columns.Length; j++){
-                if(playerManager.CheckAdjacentMath(row, column, boss.rows[i], boss.columns[i])){
+                if(playerManager.CheckAdjacentMath(row, column, boss.rows[i], boss.columns[j])){
                     Debug.Log($"Boss Hit at {boss.hp} health");
                     boss.hp -= 1;
                     playerManager.CheckDeath(4);
