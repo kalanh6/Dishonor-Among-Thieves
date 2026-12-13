@@ -415,6 +415,7 @@ public class PlayerScript : MonoBehaviour
             for(int j = 0; j < boss.columns.Length; j++){
                 if(playerManager.CheckAdjacentMath(row, column, boss.rows[i], boss.columns[j])){
                     Debug.Log($"Boss Hit at {boss.hp} health");
+                    FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                     boss.hp -= 1;
                     playerManager.CheckDeath(4);
                     playerManager.damageLog.text = "Player " + (playerManager.playerIndex + 1) + " attacked the Boss for 1 damage.";
@@ -463,6 +464,7 @@ public class PlayerScript : MonoBehaviour
 
                         isTargeting = false;
                         hasMoved = true;
+                        FindFirstObjectByType<AudioManager>().Play("MoveSound");
                         row = hit.collider.gameObject.GetComponent<TileScript>().row;
                         column = hit.collider.gameObject.GetComponent<TileScript>().column;
                     }

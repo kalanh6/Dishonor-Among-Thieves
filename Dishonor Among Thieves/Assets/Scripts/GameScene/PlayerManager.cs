@@ -215,6 +215,7 @@ public class PlayerManager : MonoBehaviour
         //{
         //    currentPlayerScript.isTargeting = false;
         //}
+        FindFirstObjectByType<AudioManager>().Play("ClickSound");
     }
 
     public void OnAttackClick()
@@ -237,6 +238,7 @@ public class PlayerManager : MonoBehaviour
         //{
         //    currentPlayerScript.isAttacking = false;
         //}
+        FindFirstObjectByType<AudioManager>().Play("ClickSound");
     }
 
     // will need to be fixed so clicking basic attack and special attack rgight after doesnt turn it off
@@ -257,6 +259,7 @@ public class PlayerManager : MonoBehaviour
         //    currentPlayerScript.isSpecialAttacking = false;
         //    currentPlayerScript.AOEgroup.transform.position = new Vector3(-10, 0, -2f);
         //}
+        FindFirstObjectByType<AudioManager>().Play("ClickSound");
     }
     #endregion
 
@@ -284,6 +287,7 @@ public class PlayerManager : MonoBehaviour
                 {
                     //Debug.Log(player.health + " hp now");
                     player.health -= damage;
+                    FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                     //Debug.Log(player.health + " hp now");
                     returnBool = true;
                     player.hasBeenAttacked = true;
@@ -345,6 +349,7 @@ public class PlayerManager : MonoBehaviour
             if(row){
                 if(player.row == num){
                     player.health -= damage;
+                    FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                     returnBool = true;
                 }
             }
@@ -352,6 +357,7 @@ public class PlayerManager : MonoBehaviour
             if(!row){
                 if(player.column == num){
                     player.health -= damage;
+                    FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                     returnBool = true;
                 }
             }
@@ -405,6 +411,7 @@ public class PlayerManager : MonoBehaviour
                 case "left":
                     if(player.column - currentPlayerScript.column >= distance && player.row == currentPlayerScript.row){
                         player.health -= damage;
+                        FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                         //checkDeath(i);
                         //Debug.Log($"Player {i+1} hit by special");
                         //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
@@ -417,6 +424,7 @@ public class PlayerManager : MonoBehaviour
                 case "right":
                     if(player.column - currentPlayerScript.column <= distance && player.row == currentPlayerScript.row){
                         player.health -= damage;
+                        FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                         //CheckDeath(i);
                         //Debug.Log($"Player {i+1} hit by special");
                         //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
@@ -429,6 +437,7 @@ public class PlayerManager : MonoBehaviour
                 case "up":
                     if(player.row - currentPlayerScript.row >= distance && player.column == currentPlayerScript.column){
                         player.health -= damage;
+                        FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                         //checkDeath(i);
                         //Debug.Log($"Player {i+1} hit by special");
                         //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
@@ -441,6 +450,7 @@ public class PlayerManager : MonoBehaviour
                 case "down":
                     if(player.row - currentPlayerScript.row <= distance && player.column == currentPlayerScript.column){
                         player.health -= damage;
+                        FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                         //checkDeath(i);
                         //Debug.Log($"Player {i+1} hit by special");
                         //damageLog.text = "Player " + (playerIndex + 1) + " attacked Player " + (i+1) + " for " + 2 + " damage.";
@@ -462,6 +472,7 @@ public class PlayerManager : MonoBehaviour
                     case "left":
                         if(boss.columns[j] - currentPlayerScript.column >= distance && boss.rows[k] == currentPlayerScript.row){
                             boss.hp -= damage; 
+                            FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                             //checkDeath(4);
                             //Debug.Log($"Boss hit by special");
                             returnBool = true;
@@ -472,6 +483,7 @@ public class PlayerManager : MonoBehaviour
                     case "right":
                         if(boss.columns[j] - currentPlayerScript.column <= distance && boss.rows[k] == currentPlayerScript.row){
                             boss.hp -= damage; 
+                            FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                             //CheckDeath(4);
                             //TEST THIS
                             //Debug.Log($"Boss hit by special");
@@ -483,6 +495,7 @@ public class PlayerManager : MonoBehaviour
                     case "up":
                         if(boss.rows[k] - currentPlayerScript.row >= distance && boss.columns[j] == currentPlayerScript.column){
                             boss.hp -= damage; 
+                            FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                             //checkDeath(4);
                             //Debug.Log($"Boss hit by special");
                             returnBool = true;
@@ -493,6 +506,7 @@ public class PlayerManager : MonoBehaviour
                     case "down":
                         if(boss.rows[k] - currentPlayerScript.row <= distance && boss.columns[j] == currentPlayerScript.column){
                             boss.hp -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                             //checkDeath(4); 
                             //Debug.Log($"Boss hit by special");
                             returnBool = true;
@@ -540,6 +554,7 @@ public class PlayerManager : MonoBehaviour
             if (CheckCardinalMath(sRow, sCol, player.row, player.column))
             {
                 player.health -= damage;
+                FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                 //checkDeath(i);
                 returnBool = true;
 
@@ -557,6 +572,7 @@ public class PlayerManager : MonoBehaviour
                 {
                     //Debug.Log($"Boss Hit at {boss.hp} health");
                     boss.hp -= damage;
+                    FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                     //checkDeath(4);
                    // Debug.Log($"Boss is now at {boss.hp} health");
                     returnBool = true;
@@ -633,6 +649,7 @@ public class PlayerManager : MonoBehaviour
                 if (sRow == 0)
                 {
                     currentPlayerScript.health -= damage;
+                    FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                     opponentsHit[playerIndex] = playerIndex.ToString();
                     hitPlayers = true;
                     //checkDeath(2);
@@ -646,6 +663,7 @@ public class PlayerManager : MonoBehaviour
                 if (sRow == 8)
                 {
                     currentPlayerScript.health -= damage;
+                    FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                     opponentsHit[playerIndex] = playerIndex.ToString();
                     hitPlayers = true;
                     //checkDeath(2);
@@ -663,6 +681,7 @@ public class PlayerManager : MonoBehaviour
                 if (sCol == 0)
                 {
                     currentPlayerScript.health -= damage;
+                    FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                     opponentsHit[playerIndex] = playerIndex.ToString();
                     hitPlayers = true;
                     //checkDeath(2);
@@ -676,6 +695,7 @@ public class PlayerManager : MonoBehaviour
                 if (sCol == 8)
                 {
                     currentPlayerScript.health -= damage;
+                    FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                     opponentsHit[playerIndex] = playerIndex.ToString();
                     hitPlayers = true;
                     //checkDeath(2);
@@ -706,6 +726,7 @@ public class PlayerManager : MonoBehaviour
                         {
                             //checkDeath(i);
                             player.health -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                             opponentsHit[i] = i.ToString();
                             hitPlayers = true;
                         }
@@ -717,6 +738,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(player.row, currentPlayerScript.row, sRow))
                         {
                             player.health -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                             //checkDeath(i);
                             opponentsHit[i] = i.ToString();
                             hitPlayers = true;
@@ -740,6 +762,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(player.column, sCol, currentPlayerScript.column))
                         {
                             player.health -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                             //checkDeath(i);
                             opponentsHit[i] = i.ToString();
                             hitPlayers = true;
@@ -752,6 +775,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(player.column, currentPlayerScript.column, sCol))
                         {
                             player.health -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
                             //checkDeath(i);
                             opponentsHit[i] = i.ToString();
                             hitPlayers = true;
@@ -774,6 +798,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(boss.rows[i], sRow, currentPlayerScript.row))
                         {
                             boss.hp -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                             //checkDeath(4);
                             hitBoss += 1;
                         }
@@ -785,6 +810,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(boss.rows[i], currentPlayerScript.row, sRow))
                         {
                             boss.hp -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                             //checkDeath(4);
                             hitBoss += 1;
                         }
@@ -804,6 +830,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(boss.columns[i], sCol, currentPlayerScript.column))
                         {
                             boss.hp -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                             //checkDeath(4);
                             hitBoss += 1;
                         }
@@ -815,6 +842,7 @@ public class PlayerManager : MonoBehaviour
                         if (CheckSquareBetween(boss.columns[i], currentPlayerScript.column, sCol))
                         {
                             boss.hp -= damage;
+                            FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                             //checkDeath(4);
                             hitBoss += 1;
                         }
@@ -844,6 +872,7 @@ public class PlayerManager : MonoBehaviour
             }
             //Debug.Log($"Healing boss and attacking Player {i+1}");
             player.health -= damage;
+            FindFirstObjectByType<AudioManager>().Play("PlayerHitSound");
             //checkDeath(i);
             boss.hp += Mathf.Abs(damage / 2);
 
@@ -1053,6 +1082,8 @@ public class PlayerManager : MonoBehaviour
         }
         moveButton.interactable = true;
         attackButton.interactable = true;
+        //FindFirstObjectByType<AudioManager>().Play("ClickSound");
+        FindFirstObjectByType<AudioManager>().Play("PlayerStartSound");
         ResetAttacked();
     }
 

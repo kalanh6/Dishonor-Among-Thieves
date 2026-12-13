@@ -4972,6 +4972,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2628678549041809833, guid: a6ebb03834130174f8660e7df2249418, type: 3}
   m_PrefabInstance: {fileID: 934700312}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &984284417
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 984284419}
+  - component: {fileID: 984284418}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &984284418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984284417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c4f5a626c5fdd24f983e20fab622e52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  sounds:
+  - name: BossHitSound
+    clip: {fileID: 8300000, guid: b6b0866157de00e40aeb69233d3e1a38, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+  - name: PlayerHitSound
+    clip: {fileID: 8300000, guid: d48b974525bab8c4aa16042197598b1d, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+  - name: PlayerStartSound
+    clip: {fileID: 8300000, guid: b0652c55078c11d42b324c600178766e, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+  - name: BossAttackSound
+    clip: {fileID: 8300000, guid: 0ced569599a907446b5122f0af36a751, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+  - name: ClickSound
+    clip: {fileID: 8300000, guid: 2f5ce53d7da943f498d2eea163b66be6, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+  - name: MoveSound
+    clip: {fileID: 8300000, guid: 432d1d68c8892ff408b520c36ab9cad1, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+--- !u!4 &984284419
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984284417}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 285.80933, y: 271.20032, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1007326118
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11328,6 +11403,7 @@ SceneRoots:
   - {fileID: 604443078}
   - {fileID: 2071636055}
   - {fileID: 740975967}
+  - {fileID: 984284419}
   - {fileID: 237345561}
   - {fileID: 819567858}
   - {fileID: 46977238}
