@@ -23,10 +23,14 @@ public class BossScript : MonoBehaviour
     internal bool isAttacking;
     [SerializeField]
     internal bool adjacentAttack = true;
+
+    [SerializeField]
+    internal Animator bossAnimator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void BossAttack()
     {
-        for(int i = 0; i < rows.Length; i++){
+        bossAnimator.SetTrigger("Attack1");
+        for (int i = 0; i < rows.Length; i++){
             for(int j = 0; j < columns.Length; j++){
                 playerManager.CheckAdjacentPlayer(rows[i], columns[j], 3, true);
             }
@@ -37,6 +41,7 @@ public class BossScript : MonoBehaviour
 
     public void BossAttack2()
     {
+        bossAnimator.SetTrigger("Attack2");
         Debug.Log("Boss attack 2");
         for(int i = 0; i < rows.Length; i++){
             playerManager.CheckBossAttack2(rows[i], true, 2);
