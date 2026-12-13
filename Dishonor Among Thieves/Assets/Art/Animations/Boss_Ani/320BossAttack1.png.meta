@@ -185,10 +185,10 @@ TextureImporter:
       name: 320BossAttack1_0
       rect:
         serializedVersion: 2
-        x: 56
-        y: 56
-        width: 98
-        height: 98
+        x: 0
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -207,10 +207,10 @@ TextureImporter:
       name: 320BossAttack1_1
       rect:
         serializedVersion: 2
-        x: 266
-        y: 56
-        width: 98
-        height: 98
+        x: 210
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -229,10 +229,10 @@ TextureImporter:
       name: 320BossAttack1_2
       rect:
         serializedVersion: 2
-        x: 476
-        y: 56
-        width: 98
-        height: 98
+        x: 420
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -251,10 +251,10 @@ TextureImporter:
       name: 320BossAttack1_3
       rect:
         serializedVersion: 2
-        x: 686
-        y: 56
-        width: 98
-        height: 98
+        x: 630
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -273,10 +273,10 @@ TextureImporter:
       name: 320BossAttack1_4
       rect:
         serializedVersion: 2
-        x: 896
-        y: 56
-        width: 98
-        height: 98
+        x: 840
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -295,12 +295,12 @@ TextureImporter:
       name: 320BossAttack1_5
       rect:
         serializedVersion: 2
-        x: 1106
-        y: 56
-        width: 98
-        height: 101
-      alignment: 9
-      pivot: {x: 0.49553198, y: 0.4913318}
+        x: 1050
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -317,12 +317,12 @@ TextureImporter:
       name: 320BossAttack1_6
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 56
-        width: 98
-        height: 104
-      alignment: 9
-      pivot: {x: 0.5178671, y: 0.47474486}
+        x: 1260
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -339,12 +339,12 @@ TextureImporter:
       name: 320BossAttack1_7
       rect:
         serializedVersion: 2
-        x: 1526
-        y: 56
-        width: 98
-        height: 108
-      alignment: 9
-      pivot: {x: 0.51297057, y: 0.44703808}
+        x: 1470
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -361,12 +361,12 @@ TextureImporter:
       name: 320BossAttack1_8
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 56
-        width: 98
-        height: 139
-      alignment: 9
-      pivot: {x: 0.5112778, y: 0.36482832}
+        x: 1680
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -383,12 +383,12 @@ TextureImporter:
       name: 320BossAttack1_9
       rect:
         serializedVersion: 2
-        x: 1946
-        y: 16
-        width: 146
-        height: 177
-      alignment: 9
-      pivot: {x: 0.3142533, y: 0.5181399}
+        x: 1890
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -405,12 +405,12 @@ TextureImporter:
       name: 320BossAttack1_10
       rect:
         serializedVersion: 2
-        x: 2156
-        y: 16
-        width: 136
-        height: 138
-      alignment: 9
-      pivot: {x: 0.35239187, y: 0.6651941}
+        x: 2100
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -427,12 +427,12 @@ TextureImporter:
       name: 320BossAttack1_11
       rect:
         serializedVersion: 2
-        x: 2366
-        y: 16
-        width: 98
-        height: 138
-      alignment: 9
-      pivot: {x: 0.50728935, y: 0.6501552}
+        x: 2310
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -449,12 +449,12 @@ TextureImporter:
       name: 320BossAttack1_12
       rect:
         serializedVersion: 2
-        x: 2528
-        y: 16
-        width: 180
-        height: 177
-      alignment: 9
-      pivot: {x: 0.54742974, y: 0.52030885}
+        x: 2520
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -471,12 +471,12 @@ TextureImporter:
       name: 320BossAttack1_13
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 16
-        width: 136
-        height: 138
-      alignment: 9
-      pivot: {x: 0.65264356, y: 0.66752446}
+        x: 2730
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -493,12 +493,12 @@ TextureImporter:
       name: 320BossAttack1_14
       rect:
         serializedVersion: 2
-        x: 2996
-        y: 16
-        width: 98
-        height: 138
-      alignment: 9
-      pivot: {x: 0.5371019, y: 0.6580849}
+        x: 2940
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -515,12 +515,12 @@ TextureImporter:
       name: 320BossAttack1_15
       rect:
         serializedVersion: 2
-        x: 3171
-        y: 56
-        width: 133
-        height: 98
-      alignment: 9
-      pivot: {x: 0.665922, y: 0.53538513}
+        x: 3150
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -537,12 +537,12 @@ TextureImporter:
       name: 320BossAttack1_16
       rect:
         serializedVersion: 2
-        x: 3410
-        y: 56
-        width: 104
-        height: 112
-      alignment: 9
-      pivot: {x: 0.5609647, y: 0.4642447}
+        x: 3360
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -559,12 +559,12 @@ TextureImporter:
       name: 320BossAttack1_17
       rect:
         serializedVersion: 2
-        x: 3626
-        y: 56
-        width: 98
-        height: 108
-      alignment: 9
-      pivot: {x: 0.52976274, y: 0.45798734}
+        x: 3570
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -581,12 +581,12 @@ TextureImporter:
       name: 320BossAttack1_18
       rect:
         serializedVersion: 2
-        x: 3836
-        y: 56
-        width: 98
-        height: 104
-      alignment: 9
-      pivot: {x: 0.5209662, y: 0.48419446}
+        x: 3780
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -603,12 +603,12 @@ TextureImporter:
       name: 320BossAttack1_19
       rect:
         serializedVersion: 2
-        x: 4046
-        y: 56
-        width: 98
-        height: 101
-      alignment: 9
-      pivot: {x: 0.5, y: 0.48547453}
+        x: 3990
+        y: 0
+        width: 210
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -625,10 +625,10 @@ TextureImporter:
       name: 320BossAttack1_20
       rect:
         serializedVersion: 2
-        x: 4256
-        y: 56
-        width: 98
-        height: 98
+        x: 4200
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -647,10 +647,10 @@ TextureImporter:
       name: 320BossAttack1_21
       rect:
         serializedVersion: 2
-        x: 4466
-        y: 56
-        width: 98
-        height: 98
+        x: 4410
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -669,10 +669,10 @@ TextureImporter:
       name: 320BossAttack1_22
       rect:
         serializedVersion: 2
-        x: 4676
-        y: 56
-        width: 98
-        height: 98
+        x: 4620
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -691,10 +691,10 @@ TextureImporter:
       name: 320BossAttack1_23
       rect:
         serializedVersion: 2
-        x: 4886
-        y: 56
-        width: 98
-        height: 98
+        x: 4830
+        y: 0
+        width: 210
+        height: 210
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,7 +721,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":24.0,"y":1.0},"gridSpriteSize":{"x":210.0,"y":210.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       320BossAttack1_0: -8416022401756426465
       320BossAttack1_1: -2487029019730725630
