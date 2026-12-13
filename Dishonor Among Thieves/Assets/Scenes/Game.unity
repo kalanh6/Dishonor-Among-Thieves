@@ -6123,6 +6123,7 @@ MonoBehaviour:
   attackTimer: 0
   isAttacking: 0
   adjacentAttack: 1
+  bossAnimator: {fileID: 1209712268}
 --- !u!95 &1209712268
 Animator:
   serializedVersion: 7
