@@ -581,9 +581,19 @@ public class PlayerScript : MonoBehaviour
                     distance = checkRow - row;
                     isVertical = true;
                 }
-
-                if (distance > 5)
+                else
                 {
+                    hit.collider.GetComponent<TileScript>().Hover(false);
+                }
+
+                if (Mathf.Abs(distance) > 5)
+                {
+                    Debug.Log("reset charge group");
+                    for (int i = 0; i < 5; i++)
+                    {
+                        chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);
+                    }
+                    hit.collider.GetComponent<TileScript>().Hover(false);
                     return;
                 }
 
@@ -656,6 +666,14 @@ public class PlayerScript : MonoBehaviour
                     chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);
                 }
                 hit.collider.GetComponent<TileScript>().Hover(false);
+            }
+        }
+        else
+        {
+            Debug.Log("reset charge group");
+            for (int i = 0; i < 5; i++)
+            {
+                chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);
             }
         }
     }
