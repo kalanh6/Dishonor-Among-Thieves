@@ -75,7 +75,7 @@ public class PlayerScript : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(new Vector2(Mouse.current.position.x.ReadValue(), Mouse.current.position.y.ReadValue()));
         RaycastHit hit;
 
-        Debug.Log("Special Attacking");
+        //Debug.Log("Special Attacking");
         if (Physics.Raycast(ray, out hit, 100f))
         {
             // mouse clicked on a square to attack a player
@@ -87,9 +87,9 @@ public class PlayerScript : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("SpecialAttackingNobody");
+                    //Debug.Log("SpecialAttackingNobody");
                     hasAttacked = false;
-                    Debug.Log("Didnt hit a player square");
+                    //Debug.Log("Didnt hit a player square");
                 }
             }
         }
@@ -99,7 +99,7 @@ public class PlayerScript : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(new Vector2(Mouse.current.position.x.ReadValue(), Mouse.current.position.y.ReadValue()));
         RaycastHit hit;
 
-        Debug.Log("Special Attacking");
+        //Debug.Log("Special Attacking");
         if (Physics.Raycast(ray, out hit, 100f))
         {
             // mouse clicked on a square to attack a player
@@ -108,7 +108,7 @@ public class PlayerScript : MonoBehaviour
                 // Check parameters (row of square clicked on, column of square clicked on, distance allowed, damage amount)
                 if (playerManager.CheckSpecialAttackMage(hit.collider.GetComponent<TileScript>().row, hit.collider.GetComponent<TileScript>().column, 2, 2))
                 {
-                    Debug.Log("Clicked special attack square");
+                    //Debug.Log("Clicked special attack square");
 
                     isSpecialAttacking = false;
                     hasAttacked = true;
@@ -117,9 +117,9 @@ public class PlayerScript : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("SpecialAttackingNobody");
+                    //Debug.Log("SpecialAttackingNobody");
                     hasAttacked = false;
-                    Debug.Log("Didnt hit a player square");
+                    //Debug.Log("Didnt hit a player square");
                 }
             }
         }
@@ -131,7 +131,7 @@ public class PlayerScript : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(new Vector2(Mouse.current.position.x.ReadValue(), Mouse.current.position.y.ReadValue()));
         RaycastHit hit;
 
-        Debug.Log("Special Attacking");
+        //Debug.Log("Special Attacking");
         if (Physics.Raycast(ray, out hit, 100f))
         {
             // mouse clicked on a square to attack a player
@@ -145,7 +145,7 @@ public class PlayerScript : MonoBehaviour
                 if (playerManager.CheckSpecialAttackTank(hit.collider.GetComponent<TileScript>().row, hit.collider.GetComponent<TileScript>().column, 5, 2))
                 {
                     Vector3 nextPosition;
-                    Debug.Log("Clicked special attack square");
+                    //Debug.Log("Clicked special attack square");
 
                     isSpecialAttacking = false;
                     hasAttacked = true;
@@ -177,9 +177,9 @@ public class PlayerScript : MonoBehaviour
                     //Debug.Log(distanceColumn);
                     while (playerManager.CheckIfOccupied(checkRow, checkColumn))
                     {
-                        Debug.Log("Check Row: " + checkRow);
-                        Debug.Log("Check Column: " + checkColumn);
-                        Debug.Log("Row: " + row + " Column: " + column);
+                        //Debug.Log("Check Row: " + checkRow);
+                        //Debug.Log("Check Column: " + checkColumn);
+                        //Debug.Log("Row: " + row + " Column: " + column);
                         if (distanceRow > 0)
                         {
                             //nextPosition = hit.collider.gameObject.transform.position;
@@ -232,9 +232,9 @@ public class PlayerScript : MonoBehaviour
                             checkColumn -= 1;
                             timesMoved--;
                         }
-                        Debug.Log("Times Moved: " + timesMoved);
-                        Debug.Log(playerManager.CheckIfOccupied(checkRow, checkColumn));
-                        Debug.Log("-----------------------------------------------------------------------------");
+                        //Debug.Log("Times Moved: " + timesMoved);
+                        //Debug.Log(playerManager.CheckIfOccupied(checkRow, checkColumn));
+                        //Debug.Log("-----------------------------------------------------------------------------");
                     }
 
                     if (distanceRow != 0)
@@ -255,16 +255,16 @@ public class PlayerScript : MonoBehaviour
                     }
                     row = checkRow;
                     column = checkColumn;
-                    Debug.Log("Row: " + row + " Column: " + column);
-                    Debug.Log("X: " + transform.position.x);
-                    Debug.Log("Y: " + transform.position.y);
+                    //Debug.Log("Row: " + row + " Column: " + column);
+                    //Debug.Log("X: " + transform.position.x);
+                    //Debug.Log("Y: " + transform.position.y);
 
                 }
                 else
                 {
-                    Debug.Log("SpecialAttackingNobody");
+                    //Debug.Log("SpecialAttackingNobody");
                     hasAttacked = false;
-                    Debug.Log("Didnt hit a player square");
+                    //Debug.Log("Didnt hit a player square");
                 }
 
                 //int counter = 1;
@@ -320,8 +320,8 @@ public class PlayerScript : MonoBehaviour
                 //    }
                 //    counter += 1;
                 //}
-                Debug.Log("Row " + row);
-                Debug.Log("Column " + column);
+                //Debug.Log("Row " + row);
+                //Debug.Log("Column " + column);
             }
         }
 
@@ -331,7 +331,7 @@ public class PlayerScript : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(new Vector2(Mouse.current.position.x.ReadValue(), Mouse.current.position.y.ReadValue()));
         RaycastHit hit;
 
-        Debug.Log("Special Attacking With Healer");
+        //Debug.Log("Special Attacking With Healer");
         if (Physics.Raycast(ray, out hit, 100f))
         {
             // mouse clicked on a square to attack a player
@@ -345,9 +345,9 @@ public class PlayerScript : MonoBehaviour
                     }
                     else
                     {
-                        Debug.Log("SpecialAttackingNobody");
+                        //Debug.Log("SpecialAttackingNobody");
                         hasAttacked = false;
-                        Debug.Log("Didnt hit a player square");
+                        //Debug.Log("Didnt hit a player square");
                     }
                 }
             }
@@ -361,7 +361,7 @@ public class PlayerScript : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(new Vector2(Mouse.current.position.x.ReadValue(), Mouse.current.position.y.ReadValue()));
         RaycastHit hit;
 
-        Debug.Log("Attacking");
+        //Debug.Log("Attacking");
         if (Physics.Raycast(ray, out hit, 100f))
         {
             // mouse clicked on a square to attack a player
@@ -370,7 +370,7 @@ public class PlayerScript : MonoBehaviour
                 if(hit.collider.GetComponent<TileScript>().isBossSquare){        
                     if (CheckAdjacentBoss(/*hit.collider.GetComponent<TileScript>().row, hit.collider.GetComponent<TileScript>().column*/))
                     {
-                        Debug.Log("AttackingBoss");
+                        //Debug.Log("AttackingBoss");
                         playerManager.currentAnimator.SetTrigger("Basic");
                         isAttacking = false;
                         hasAttacked = true;
@@ -383,9 +383,9 @@ public class PlayerScript : MonoBehaviour
                 }
                 else
                     {
-                        Debug.Log("AttackingNobody");
+                        //Debug.Log("AttackingNobody");
                         hasAttacked = false;
-                        Debug.Log("Didnt hit a player square");
+                        //Debug.Log("Didnt hit a player square");
                         //return false;
                     }
             }
@@ -410,21 +410,21 @@ public class PlayerScript : MonoBehaviour
         //         return true;
         //     }
         // }
-        Debug.Log("CheckingBossAttack");
+        //Debug.Log("CheckingBossAttack");
         for(int i = 0; i < boss.rows.Length; i++){
             for(int j = 0; j < boss.columns.Length; j++){
                 if(playerManager.CheckAdjacentMath(row, column, boss.rows[i], boss.columns[j])){
-                    Debug.Log($"Boss Hit at {boss.hp} health");
+                    //Debug.Log($"Boss Hit at {boss.hp} health");
                     FindFirstObjectByType<AudioManager>().Play("BossHitSound");
                     boss.hp -= 1;
                     playerManager.CheckDeath(4);
                     playerManager.damageLog.text = "Player " + (playerManager.playerIndex + 1) + " attacked the Boss for 1 damage.";
-                    Debug.Log($"Boss is now at {boss.hp} health");
+                    //Debug.Log($"Boss is now at {boss.hp} health");
                     return true;
                 }
             }
         }
-        Debug.Log("Did not hit boss");
+        //Debug.Log("Did not hit boss");
         return false;
     }
 
@@ -536,19 +536,19 @@ public class PlayerScript : MonoBehaviour
                 {
                     AOEgroup.transform.position = new Vector3(hit.transform.position.x, hit.transform.position.y, -4.5f);
                     hit.collider.GetComponent<TileScript>().Hover(true);
-                    Debug.Log("change red position - Row: " + hit.collider.GetComponent<TileScript>().row + " Col: " + hit.collider.GetComponent<TileScript>().column);
-                    Debug.Log((2 - Mathf.Abs(column - hit.collider.GetComponent<TileScript>().column) - Mathf.Abs(row - hit.collider.GetComponent<TileScript>().row)));
+                    //Debug.Log("change red position - Row: " + hit.collider.GetComponent<TileScript>().row + " Col: " + hit.collider.GetComponent<TileScript>().column);
+                    //Debug.Log((2 - Mathf.Abs(column - hit.collider.GetComponent<TileScript>().column) - Mathf.Abs(row - hit.collider.GetComponent<TileScript>().row)));
                 }
                 else
                 {
-                    Debug.Log("reset aoe group inside");
+                    //Debug.Log("reset aoe group inside");
                     AOEgroup.transform.position = new Vector3(-18.9648f, 0, -2f);
                     hit.collider.GetComponent<TileScript>().Hover(false);
                 }
             }
             else
             {
-                Debug.Log("reset aoe group outside");
+                //Debug.Log("reset aoe group outside");
                 AOEgroup.transform.position = new Vector3(-18.9648f, 0, -2f);
                 hit.collider.GetComponent<TileScript>().Hover(false);
             }
@@ -590,7 +590,7 @@ public class PlayerScript : MonoBehaviour
 
                 if (Mathf.Abs(distance) > 5)
                 {
-                    Debug.Log("reset charge group");
+                    //Debug.Log("reset charge group");
                     for (int i = 0; i < 5; i++)
                     {
                         chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);
@@ -662,7 +662,7 @@ public class PlayerScript : MonoBehaviour
             }
             else
             {
-                Debug.Log("reset charge group");
+                //Debug.Log("reset charge group");
                 for (int i = 0; i < 5; i++)
                 {
                     chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);
@@ -672,7 +672,7 @@ public class PlayerScript : MonoBehaviour
         }
         else
         {
-            Debug.Log("reset charge group");
+            //Debug.Log("reset charge group");
             for (int i = 0; i < 5; i++)
             {
                 chargeGroup[i].transform.position = new Vector3(-19.9984f, 2, -2f);

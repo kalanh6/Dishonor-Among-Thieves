@@ -35,7 +35,7 @@ public class BossScript : MonoBehaviour
                 playerManager.CheckAdjacentPlayer(rows[i], columns[j], 3, true);
             }
         }
-        Debug.Log("Boss Attack 1 complete");
+        //Debug.Log("Boss Attack 1 complete");
         adjacentAttack = false;
         FindFirstObjectByType<AudioManager>().Play("BossAttackSound");
     }
@@ -43,7 +43,7 @@ public class BossScript : MonoBehaviour
     public void BossAttack2()
     {
         bossAnimator.SetTrigger("Attack2");
-        Debug.Log("Boss attack 2");
+        //Debug.Log("Boss attack 2");
         for(int i = 0; i < rows.Length; i++){
             playerManager.CheckBossAttack2(rows[i], true, 2);
         }

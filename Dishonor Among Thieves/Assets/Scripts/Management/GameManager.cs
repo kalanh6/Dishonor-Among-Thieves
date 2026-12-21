@@ -23,15 +23,6 @@ public class GameManager : MonoBehaviour
     GameObject myCanvas;
     RectTransform canvasRect;
 
-    [SerializeField]
-    float startPosition = -666;
-
-    [SerializeField]
-    float difference = 446;
-
-    [SerializeField]
-    float height = 104;
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -105,7 +96,7 @@ public class GameManager : MonoBehaviour
 
                 //taggedObjects[i].GetComponent<RectTransform>().position = localPoint;
 
-                Debug.Log("Player " + i + " has " + points[i] + " points");
+                //Debug.Log("Player " + i + " has " + points[i] + " points");
             }
         }
     }
@@ -126,16 +117,16 @@ public class GameManager : MonoBehaviour
         }
         myRestartButton = GameObject.FindGameObjectWithTag("RestartButton").GetComponent<Button>();
 
-        Debug.Log("Find text");
+        //Debug.Log("Find text");
         if (myRestartButton != null)
         {
-            Debug.Log("restart");
+            //Debug.Log("restart");
             // 3. Hook up your custom method to the onClick event
             myRestartButton.onClick.AddListener(Restart);
         }
         if (myMainMenuButton != null)
         {
-            Debug.Log("Main Menu");
+            //Debug.Log("Main Menu");
             // 3. Hook up your custom method to the onClick event
             myMainMenuButton.onClick.AddListener(BackToMainMenu);
         }
@@ -157,22 +148,22 @@ public class GameManager : MonoBehaviour
     public void PressStart()
     {
         SceneManager.LoadScene("Game");
-        Debug.Log("Change to game");
+        //Debug.Log("Change to game");
     }
     public void Restart()
     {
         SceneManager.LoadScene("Game");
-        Debug.Log("Change to game");
+        //Debug.Log("Change to game");
     }
     public void BackToMainMenu()
     {
         SceneManager.LoadScene("Main_Menu");
-        Debug.Log("Change to Main Menu");
+        //Debug.Log("Change to Main Menu");
     }
 
     public void AddPoints( int pointsAdded, int whichPlayer)
     {
         points[whichPlayer] += pointsAdded;
-        Debug.Log("Player " + whichPlayer + " got points");
+        //Debug.Log("Player " + whichPlayer + " got points");
     }
 }

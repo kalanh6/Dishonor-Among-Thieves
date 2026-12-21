@@ -21,9 +21,6 @@ public class PlayerManager : MonoBehaviour
     // to make it easier to pass to the next script
     public PlayerScript currentPlayerScript;
 
-    int currentPlayer = 0; // goes 0-3 for 4 players to keep a normal index
-
-
     [SerializeField]
     public Slider[] healthBars = new Slider[4];
 
@@ -154,7 +151,7 @@ public class PlayerManager : MonoBehaviour
 
                     if (Mouse.current.leftButton.wasPressedThisFrame)
                     {
-                        Debug.Log("specialAttack clicked");
+                        //Debug.Log("specialAttack clicked");
                         currentPlayerScript.AttackSpecialMage();
                     }
                     break;
@@ -1126,10 +1123,10 @@ public class PlayerManager : MonoBehaviour
     {
         if (playerCheckProp >= rangeBegin && playerCheckProp <= rangeEnd)
         {
-            Debug.Log("checkProp, rangeBegin, rangeEnd");
-            Debug.Log(playerCheckProp);
-            Debug.Log(rangeBegin);
-            Debug.Log(rangeEnd);
+            //Debug.Log("checkProp, rangeBegin, rangeEnd");
+            //Debug.Log(playerCheckProp);
+            //Debug.Log(rangeBegin);
+            //Debug.Log(rangeEnd);
 
             return true;
         }
@@ -1171,14 +1168,14 @@ public class PlayerManager : MonoBehaviour
     public void CheckDeath(int playerHitIndex){
         if(playerHitIndex == 4){
             if(boss.hp <= 0){
-                Debug.Log($"Player {playerIndex} killed the Boss for 10 points");
+                //Debug.Log($"Player {playerIndex} killed the Boss for 10 points");
                 gameManager.AddPoints(10, playerIndex);
                 return;
             }
         }
         if(playerHitIndex != 4){
             if(players[playerHitIndex].GetComponent<PlayerScript>().health <= 0){
-                Debug.Log($"Player {playerIndex} killed Player {playerHitIndex} for 5 points");
+                //Debug.Log($"Player {playerIndex} killed Player {playerHitIndex} for 5 points");
                 gameManager.AddPoints(5, playerIndex);
             }
         }
