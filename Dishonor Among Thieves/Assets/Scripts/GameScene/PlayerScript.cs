@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerScript : MonoBehaviour
 {
+    [Header("Each Player Needs These")]
     // variables for player info
     [SerializeField]
     internal int health = 10; //make property?
@@ -24,11 +25,19 @@ public class PlayerScript : MonoBehaviour
     private int previousRow;
     private int previousColumn;
 
+    [Header("Player Manager stuff")]
+    [SerializeField]
+    PlayerManager playerManager;
+
+    [Header("Could be sent to player manager through method")]
     [SerializeField]
     TileManager tileSet;
 
     [SerializeField]
     BossScript boss;
+
+
+    [Header("Attack Variables")]
 
     [SerializeField]
     internal bool hasBeenAttacked;
@@ -42,29 +51,12 @@ public class PlayerScript : MonoBehaviour
     [SerializeField]
     public GameObject[] chargeGroup = new GameObject[5];
 
-
     // variables for player state of turn
     public bool isAttacking = false;
     public bool hasAttacked = false;
     public bool isSpecialAttacking = false;
     public bool isTargeting = false;
     public bool hasMoved = false;
-
-    [SerializeField]
-    PlayerManager playerManager;
-
-
-    // is this needed???
-    void Start(){
-        //assign currentSquare
-        // for (int i = 0; i < tileSet.tiles.Length; i++)
-        //{
-        //    if (tileSet.tiles[i].position == position)
-        //    {
-        //        currentSquare = tiles[i];
-        //    }
-        //}
-    }
 
     void Update(){
         if(health > maxHealth){

@@ -12,15 +12,19 @@ using UnityEngine.UI;
 
 public class PlayerManager : MonoBehaviour
 {
-    public int playerCount;
+    [Header ("Turn System")]
 
     [SerializeField]
     public GameObject[] players = new GameObject[4];
+
+    public int playerCount;
     int playersAlive;
+    public int playerIndex = 0;
 
     // to make it easier to pass to the next script
     public PlayerScript currentPlayerScript;
 
+    [Header("UI Elements")]
     [SerializeField]
     public Slider[] healthBars = new Slider[4];
 
@@ -32,24 +36,9 @@ public class PlayerManager : MonoBehaviour
 
     [SerializeField]
     Button specialAttackButton;
-
-    //Variables from turn manager
-    // goes from 0-3 and then resets
-    public int playerIndex = 0;
+    
     [SerializeField]
     public BossScript boss;
-
-    [SerializeField]
-    TMP_Text playerTurnText;
-
-    [SerializeField]
-    internal TMP_Text damageLog;
-
-     [SerializeField]
-    internal int maxMove;
-
-    [SerializeField]
-    GameManager gameManager;
 
     [SerializeField]
     GameObject actionBarGroup;
@@ -57,19 +46,34 @@ public class PlayerManager : MonoBehaviour
     [SerializeField]
     Canvas canvasUI;
 
+    
+
+    // this is an instance so we dont need once i fix the calls to it
+    [SerializeField]
+    GameManager gameManager;
+
+    [SerializeField]
+    internal int maxMove;
+
     //Animation variables
     public Animator currentAnimator;
 
-    //damage log variables
+    [Header("Damage Log")]
+
+    [SerializeField]
+    internal TMP_Text damageLog;
+
     private string[] opponentsHit = new string[4];
     private int hitBoss = 0;
     private bool hitPlayers = false;
 
+    [Header("Camera")]
     // changing how the camera moves
     public bool moveCamera = false;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    /// <summary>
+    /// Setup for all of the players, animators, and the camera
+    /// </summary>
     void Start()
     {
         playerCount = players.Length;
@@ -89,16 +93,14 @@ public class PlayerManager : MonoBehaviour
 
     }
 
-    // from turn man
-    public void LateUpdate()
-    {
-        if (!(Mouse.current.rightButton.isPressed))
-        {
-            MoveCamera();
-        }
-    }
-
-    // Update is called once per frame
+    /// <summary>
+    /// Only checks for actions to be taken by the player
+    /// Once an action has been taken, then it will start having calls every frame
+    /// 
+    /// Calls 3 different methods from PlayerScript (will be changed eventually)
+    /// Move/Basic Attack/Special Attack x3
+    /// Implementes all of the checks below (get ready to read all those hehe)
+    /// </summary>
     void Update()
     {
         // Move Function call----------------------------------------------------------
@@ -112,9 +114,9 @@ public class PlayerManager : MonoBehaviour
             }
         }
 
-        // Attack Function
+        // Attack Function-------------------------------------------------------------
         // all done in PlayerScript but called here for the current Player
-        // the attack button was pressed and now waiting for who the player will attack
+        // the basic attack button was pressed and now waiting for how the player will attack
 
         if (currentPlayerScript.isAttacking)
         {
@@ -130,10 +132,9 @@ public class PlayerManager : MonoBehaviour
             }
         }
 
-        
-
-        
-
+        // Special Attack Function-----------------------------------------------------
+        // all done in PlayerScript but called here for the current Player
+        // the special attack button was pressed and now waiting for how the player will attack
         if (currentPlayerScript.isSpecialAttacking)
         {
             // checking which special attack to do - different per class
@@ -187,7 +188,24 @@ public class PlayerManager : MonoBehaviour
             SceneManager.LoadScene("EndlessModeEnd");
         }
     }
+
+    /// <summary>
+    /// Keeps the Camera at the current player
+    /// </summary>
+    public void LateUpdate()
+    {
+        if (!(Mouse.current.rightButton.isPressed))
+        {
+            MoveCamera();
+        }
+    }
+
     
+    /// <summary>
+    /// Resets the hasBeenAttacked variable for all players
+    /// Called in the ClickPass method
+    /// (Why is it up here and why is it a whole method? Its three lines of code made into five)
+    /// </summary>
     internal void ResetAttacked(){
         foreach(GameObject player in players){
             player.GetComponent<PlayerScript>().hasBeenAttacked = false;
@@ -195,6 +213,11 @@ public class PlayerManager : MonoBehaviour
     }
 
     #region OnClick functions for Move/Attack/Etc
+    
+    /// <summary>
+    /// When the Move button in the action bar is pressed, start setting up for the player to hit another player/boss
+    /// currentPlayer.isTargeting = True means the player is currently trying to move to another square
+    /// </summary>
     public void OnMoveClick()
     {
         // player hit Move button and now needs to click a square to move to
@@ -207,14 +230,13 @@ public class PlayerManager : MonoBehaviour
             currentPlayerScript.isSpecialAttacking = false;
             currentPlayerScript.AOEgroup.transform.position = new Vector3(-10, 0, -2f);
         }
-        // turn off targeting if player hit the move button again before moving
-        //else
-        //{
-        //    currentPlayerScript.isTargeting = false;
-        //}
         FindFirstObjectByType<AudioManager>().Play("ClickSound");
     }
 
+    /// <summary>
+    /// Called when the Basic attack button has been selected
+    /// If the player hasn't attacked already, then this will set up for the current player using a basic attack
+    /// </summary>
     public void OnAttackClick()
     {
         //Debug.Log(currentPlayerScript.hasAttacked);
@@ -230,15 +252,14 @@ public class PlayerManager : MonoBehaviour
             currentPlayerScript.isSpecialAttacking = false;
             currentPlayerScript.AOEgroup.transform.position = new Vector3(-18.9648f, 0, -2f);
         }
-        // turn off targeting if player hit the move button again before moving
-        //else
-        //{
-        //    currentPlayerScript.isAttacking = false;
-        //}
         FindFirstObjectByType<AudioManager>().Play("ClickSound");
     }
 
-    // will need to be fixed so clicking basic attack and special attack rgight after doesnt turn it off
+    /// <summary>
+    /// Called when the Special attack button has been selected
+    /// If the player hasn't attacked already, then this will set up for the current player using a special attack
+    /// Each player has a different special but it will be called correctly based on the Update method checks for special attacks
+    /// </summary>
     public void OnSpecialAttackClick()
     {
         // player hit Move button and now needs to click a square to move to
@@ -250,16 +271,22 @@ public class PlayerManager : MonoBehaviour
             currentPlayerScript.isTargeting = false;
             currentPlayerScript.isAttacking = false;
         }
-        // turn off targeting if player hit the move button again before moving
-        //else
-        //{
-        //    currentPlayerScript.isSpecialAttacking = false;
-        //    currentPlayerScript.AOEgroup.transform.position = new Vector3(-10, 0, -2f);
-        //}
         FindFirstObjectByType<AudioManager>().Play("ClickSound");
     }
     #endregion
 
+    /// <summary>
+    /// Checks if any player/boss is within the clicked square (row, column)
+    ///  Clicked square has to be within the 8 surrounding squares to the current player
+    /// Uses CheckAdjacent Square
+    /// Used by Basic attacks in PlayerScript
+    /// </summary>
+    /// <param name="row">the row of the square clicked on</param>
+    /// <param name="column">the column of the square clicked on</param>
+    /// <param name="damage"> the damage dealt to the final target</param>
+    /// <param name="isBoss"> True: it is checking the four squares of the boss</param>
+    /// <returns>True: hits a player/boss and takes the action away
+    ///          False: doesn't hit player/boss and doesn't take the attack actions away</returns>
     public bool CheckAdjacentPlayer(int row, int column, int damage, bool isBoss)
     {
         bool returnBool = false;
@@ -306,6 +333,17 @@ public class PlayerManager : MonoBehaviour
         return returnBool;  
     }
 
+    /// <summary>
+    /// Checks if the two squares aSquare(aRow,aCol) and bSquare(bRow, bCol) 
+    /// are touching in any direction (including diagonally)
+    /// Used for CheckAdjacentPlayer and CheckSquare
+    /// </summary>
+    /// <param name="aRow">Square A's row</param>
+    /// <param name="aCol">Square A's column</param>
+    /// <param name="bRow">Square B's row</param>
+    /// <param name="bCol">Square B's column</param>
+    /// <returns>True: they are adjacent
+    ///          False: they are not adjacent</returns>
     public bool CheckAdjacentMath(int aRow, int aCol, int bRow, int bCol){
         if(Mathf.Abs(aRow - bRow) <= 1){
             if(Mathf.Abs(aCol - bCol) <= 1){
@@ -315,6 +353,17 @@ public class PlayerManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Checks if the two squares aSquare(aRow,aCol) and bSquare(bRow, bCol) 
+    /// are adjacent Up/Down/LeftRight from each other
+    /// Used for the mage attack
+    /// </summary>
+    /// <param name="aRow">Square A's row</param>
+    /// <param name="aCol">Square A's column</param>
+    /// <param name="bRow">Square B's row</param>
+    /// <param name="bCol">Square B's column</param>
+    /// <returns>True: they are adjacent
+    ///          False: they are not adjacent Up/Down/L/R</returns>
     public bool CheckCardinalMath(int aRow, int aCol, int bRow, int bCol)
     {
         if (Mathf.Abs(aRow - bRow) == 1)
@@ -338,6 +387,16 @@ public class PlayerManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Called in the boss script to check for the players being in the bosses Cross Cttack
+    /// (I want to update this method, cause theres a better way to write this; not high prio though)
+    /// </summary>
+    /// <param name="num">the row or column to check for; 
+    /// should be 4 or 5 because the boss is always in the middle of the board</param>
+    /// <param name="row">Does it need to check each player's row or column. True: row False: column</param>
+    /// <param name="damage"> how much damage the attack deals to each player that it hits </param>
+    /// <returns> True: hits player(s)
+    ///           False: doesn't hit any players </returns>
     public bool CheckBossAttack2(int num, bool row, int damage){
         bool returnBool = false;
         for (int i = 0; i < playerCount; i++)
@@ -364,6 +423,18 @@ public class PlayerManager : MonoBehaviour
         return returnBool;
     }
 
+    /// <summary>
+    /// Fencer Strike - Someone can come up with a better name
+    /// Called from the PlayerScript on the Duelist's turn for Special Attacking
+    /// The attack hits cardinally up to 3 blocks away fro the player
+    /// Hits all three squares for equal damage
+    /// Could be updated/buff to compare withthe other specials
+    /// </summary>
+    /// <param name="sRow">The row to check</param>
+    /// <param name="sCol">The column to check</param>
+    /// <param name="damage">the damage dealt to players/boss in the range</param>
+    /// <returns> True: if hits a player/boss then the attack hits; takes the action and puts on cooldown
+    ///           False: The attack doesn't hit, so dont cancel the action and cooldown is not set </returns>
     public bool CheckSpecialAttack(int sRow, int sCol, int damage){
         int distance = 0;
         string dir = "";
@@ -526,6 +597,17 @@ public class PlayerManager : MonoBehaviour
         return returnBool;
     }
 
+    /// <summary>
+    /// Lightning Cross Attack
+    /// Called from the PlayerScript on the Mage's turn for Special Attacking
+    /// Red highlighted cross on the board where the lighning attack hits --> red cross made within PlayerScript highlight mage method
+    /// Checks for the center an the cardinally adjacent squares to the square clicked on
+    /// </summary>
+    /// <param name="sRow"> Clicked square's row, which is the middle of the cross </param>
+    /// <param name="sCol"> Clicked square's column, which is the middle of the cross </param>
+    /// <param name="distanceAllowed"> the range of the attack, currently 2 but subject to change </param>
+    /// <param name="damage"> the damage dealt to any players/boss in the cross </param>
+    /// <returns></returns>
     public bool CheckSpecialAttackMage(int sRow, int sCol, int distanceAllowed, int damage)
     {
         bool returnBool = false;
@@ -590,6 +672,21 @@ public class PlayerManager : MonoBehaviour
         SetDamageLogText(damage);
         return returnBool;
     }
+
+    /// <summary>
+    /// Charge Attack
+    /// Called from the PlayerScript on the Tanks's turn for Special Attacking
+    /// Moves the Tank forward in the Cardinal directions (up to 5 squares currently; subject to change)
+    /// Any players/boss in the distance moved to are damaged
+    /// If the range is ended on a wall, the Tank player will take the damage as well
+    /// Uses the CheckSquareBetween method to find the players in the distance travelled
+    /// </summary>
+    /// <param name="sRow">Row to check up to from current row</param>
+    /// <param name="sCol">Column to check up to from current column</param>
+    /// <param name="distanceAllowed">The range that the player is allowed to move to. current 5 but subject to change </param>
+    /// <param name="damage"> the damage that is dealt to the players in the occupied squares</param>
+    /// <returns> True: The clicked square is allowed
+    ///           False: The clicked square is not in the correct direction or outside the distanceAlllowed </returns>
     public bool CheckSpecialAttackTank(int sRow, int sCol, int distanceAllowed, int damage)
     {
         // needs to be in a signle cardinal direction from the player
@@ -856,8 +953,13 @@ public class PlayerManager : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Life Steal Attack
+    /// Called from the PlayerScript on the Healer's turn for Special Attacking
+    /// Deals damage to all other players (eventually in a range possibly) and heals the boss and itself for double damage
+    /// </summary>
+    /// <param name="damage">Damage dealth/Double for the heal to itself and boss. Currently 1 damage </param>
     public void CheckSpecialAttackHeal(int damage){
-        int bossGiveBack; // 1 per player. Damage each player for 2
         PlayerScript player;
         for(int i = 0; i < playerCount; i++){
             player = players[i].GetComponent<PlayerScript>();
@@ -884,6 +986,15 @@ public class PlayerManager : MonoBehaviour
         SetDamageLogText(damage);
     }
 
+    /// <summary>
+    /// 3 different sections in this method
+    /// probably should make 2 overload methods eventually --> Needs to be formated better even without overloads
+    /// checks if the current square can be clicked on for Moving/Basic Attacking/Special Attacking
+    /// </summary>
+    /// <param name="row">row to check </param>
+    /// <param name="column">column to check </param>
+    /// <param name="moving">is the player moving or attacking; changes which sectio the method goes to --> fixed with overloads </param>
+    /// <returns></returns>
     public bool CheckSquare(int row, int column, bool moving)
     {
         if(moving){
@@ -972,6 +1083,10 @@ public class PlayerManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Set the health bars to what each players are supposedto be at
+    /// Should be called after every player attack, passing the turn, and boss attack
+    /// </summary>
     private void UpdateHealthBars()
     {
         int alive = players.Length;
@@ -1005,13 +1120,22 @@ public class PlayerManager : MonoBehaviour
         CheckDeath(4);
     }
 
+    /// <summary>
+    /// Calls multiple methods that need to resolve when the Pass Button is pressed
+    /// Finalizes all moves, attacks, health bars, players dying, and points gaining.
+    /// Resets any variables that need to be changed
+    /// </summary>
     public void OnClickPass()
     {
+        // have players taken damage, died, or healed?
         UpdateHealthBars();
         healthBars[playerIndex].handleRect.GetComponent<Image>().color = Color.grey;
 
+        // change the animation to the End Animation for the current player
         currentAnimator.SetBool("Idle", false);
 
+        // if its the final player's turn, then the boss should attack
+        // it still works if a player is dead cause ClickPass will call itself later if the next/final player is dead
         if (playerIndex == 3)
         { //change to total Players instead of 4
             if(boss.adjacentAttack){
@@ -1022,6 +1146,9 @@ public class PlayerManager : MonoBehaviour
             }
             
             playerIndex = 0;
+
+
+            // tick down the special attack cooldowns by 1
             for(int i = 0; i < playerCount; i++){
                 if(players[i].GetComponent<PlayerScript>().specialCooldown > 0){
                     players[i].GetComponent<PlayerScript>().specialCooldown--;
@@ -1030,9 +1157,17 @@ public class PlayerManager : MonoBehaviour
         }
         else
         {
+            // if its not the final player, go to the next without the Boss attacking
             playerIndex += 1;
         }
 
+
+        /////////////////////////////////////////////////////
+        // This section is starting up the next players turn!
+        /////////////////////////////////////////////////////
+
+
+        // get all the next players objects and variables --> could be changed when we start implementing indiv player scripts for the different classes
         currentAnimator = players[playerIndex].GetComponent<Animator>();
         currentAnimator.SetBool("Idle", true);
 
@@ -1046,6 +1181,7 @@ public class PlayerManager : MonoBehaviour
             players[playerIndex].GetComponent<PlayerScript>().row = -2;
             players[playerIndex].GetComponent<PlayerScript>().column = -2;
 
+            // current player is dead, so pas the turn
             if (playersAlive > 0)
             {
                 OnClickPass();
@@ -1070,13 +1206,15 @@ public class PlayerManager : MonoBehaviour
         //Debug.Log($"Current player = {playerIndex}");
 
 
-
+        // set the action bar to whats needed
         if(currentPlayerScript.specialCooldown == 0){
             specialAttackButton.interactable = true;
         }
         else if(currentPlayerScript.specialCooldown != 0){
             specialAttackButton.interactable = false;
         }
+
+        // reset the rest of the action bar
         moveButton.interactable = true;
         attackButton.interactable = true;
         //FindFirstObjectByType<AudioManager>().Play("ClickSound");
@@ -1084,6 +1222,9 @@ public class PlayerManager : MonoBehaviour
         ResetAttacked();
     }
 
+    /// <summary>
+    /// Move the camera position to the current player with an offset towards the Boss position
+    /// </summary>
     private void MoveCamera()
     {
         
@@ -1123,21 +1264,25 @@ public class PlayerManager : MonoBehaviour
     {
         if (playerCheckProp >= rangeBegin && playerCheckProp <= rangeEnd)
         {
-            //Debug.Log("checkProp, rangeBegin, rangeEnd");
-            //Debug.Log(playerCheckProp);
-            //Debug.Log(rangeBegin);
-            //Debug.Log(rangeEnd);
-
             return true;
         }
         return false;
     }
+    
+    /// <summary>
+    /// Checks if the range of squares is occupied by any players or the boss
+    /// Used only by the Tank Special Charge Attack
+    /// </summary>
+    /// <param name="aRow">the row that the charge is on</param>
+    /// <param name="aCol">the column the charge is one</param>
+    /// <returns></returns>
     public bool CheckIfOccupied(int aRow, int aCol)
     {
         PlayerScript player;
         //check player occupying a square
         for (int i = 0; i < 4; i++)
         {
+            // skip the tank player; dont hit itself
             if (i == 2)
             {
                 continue;
@@ -1165,6 +1310,10 @@ public class PlayerManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Gives points to the Current Player when another Player or Boss dies
+    /// </summary>
+    /// <param name="playerHitIndex"> Which player died. Players = 0-3 and Boss = 4 </param>
     public void CheckDeath(int playerHitIndex){
         if(playerHitIndex == 4){
             if(boss.hp <= 0){
