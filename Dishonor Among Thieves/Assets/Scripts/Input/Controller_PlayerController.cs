@@ -95,13 +95,12 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
     }
 
     // make this in the inherited script for each character
-    public void OnSpecialAttack(InputAction.CallbackContext ctx)
+    public virtual void OnSpecialAttack(InputAction.CallbackContext ctx)
     {
         if (!isMyTurn || !ctx.performed)
         {
             return;
         }
-
 
     }
 }
