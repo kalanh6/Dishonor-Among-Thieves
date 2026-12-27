@@ -50,4 +50,13 @@ public class Controller_TurnManager : MonoBehaviour
         currentTurnIndex = (currentTurnIndex + 1) % turnOrder.Count;
         StartCurrentTurn();
     }
+
+    public void PlayerHitBoss(int damage)
+    {
+        roundEndEnemy.health -= damage;
+    }
+    public void PlayerHitPlayer(int damage, int playerDamaged)
+    {
+        coOpPlayers[playerDamaged].health -= damage;
+    }
 }
