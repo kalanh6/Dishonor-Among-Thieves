@@ -6,6 +6,7 @@ public class Controller_TurnManager : MonoBehaviour
     [Header("Assign in Inspector")]
     public List<Controller_PlayerController> coOpPlayers; // Player 1, Player 2, etc.
     public BossController roundEndEnemy;     // The AI enemy at the end of the round
+    public bool OnActionSelect = false;
 
     private List<ITurnTaker> turnOrder = new List<ITurnTaker>();
     private int currentTurnIndex = 0;

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using static UnityEngine.Rendering.DebugUI.Table;
 
@@ -13,6 +14,7 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
     private bool isMyTurn = false;
     private Controller_TurnManager controllerTurnManager;
 
+    [SerializeField] private GameObject firstSlotButton;
     Animator myAnimator;
 
     void Awake() => controllerTurnManager = FindFirstObjectByType<Controller_TurnManager>();
@@ -21,7 +23,7 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
     {
         isMyTurn = true;
         // Enable visual indicator / UI controls
-
+        Debug.Log("MY TURN");
         myAnimator = GetComponent<Animator>();
     }
 
@@ -102,6 +104,18 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
             return;
         }
 
+    }
+
+    public void OnActionBar(InputAction.CallbackContext ctx)
+    {
+        if (!isMyTurn || !ctx.performed )
+        {
+            return;
+        }
+
+        controllerTurnManager.OnActionSelect = true;
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(firstSlotButton);
     }
 }
 
