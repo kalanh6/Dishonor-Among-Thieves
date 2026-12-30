@@ -5,23 +5,25 @@ using static UnityEngine.Rendering.DebugUI.Table;
 
 public class Controller_PlayerController : MonoBehaviour, ITurnTaker
 {
-    public string playerName = "Player 1";
+    public string playerName = "";
     public string DisplayName => playerName;
-    public int health = 10;
+    public int health;
     public int row;
     public int column;
 
-    private bool isMyTurn = false;
-    private Controller_TurnManager controllerTurnManager;
+    protected bool isMyTurn = false;
+    protected Controller_TurnManager controllerTurnManager;
+    protected BossController boss;
 
     [SerializeField] private GameObject firstSlotButton;
-    Animator myAnimator;
+    protected Animator myAnimator;
 
     void Awake() => controllerTurnManager = FindFirstObjectByType<Controller_TurnManager>();
 
     public void StartTurn()
     {
         isMyTurn = true;
+        boss = controllerTurnManager.roundEndEnemy;
         // Enable visual indicator / UI controls
         Debug.Log("MY TURN");
         myAnimator = GetComponent<Animator>();
@@ -30,10 +32,11 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
     public void EndTurn()
     {
         isMyTurn = false;
+        controllerTurnManager.AdvanceTurn();
         // Disable visual indicator / UI controls
     }
 
-    public void OnAction(InputAction.CallbackContext context)
+    public void OnPassTurn(InputAction.CallbackContext context)
     {
         if (!isMyTurn || !context.performed) return;
 
@@ -73,6 +76,12 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
             if (hit.collider.CompareTag("boardSquare"))
             {
                 TileScript tile = hit.collider.gameObject.GetComponent<TileScript>();
+
+                if (row == tile.row && column == tile.column)
+                {
+                    return;
+                }
+
                 int playerDamaged = GameEquations.CheckIfOccupied(controllerTurnManager.coOpPlayers, tile.row, tile.column);
                 // if any player
                 if (playerDamaged >= 0)

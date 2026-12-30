@@ -11,6 +11,9 @@ public class ControllerGridSetup : MonoBehaviour
     [SerializeField] private float moveCooldown = 0.15f;
     [SerializeField] private float stickDeadzone = 0.5f;
 
+    public int row;
+    public int column;
+
     private Vector2 moveInput;
     private float nextMoveTime;
     private Controller_TurnManager controllerTurnManager;
@@ -23,6 +26,7 @@ public class ControllerGridSetup : MonoBehaviour
     private void Start()
     {
         SnapToGrid();
+
     }
 
     // Hook this up to your 'Navigate' action in the PlayerInput component
@@ -58,11 +62,11 @@ public class ControllerGridSetup : MonoBehaviour
             {
                 step.x = (int)Mathf.Sign(moveInput.x);
                 //Debug.Log("Step X: " + step.x);
-                if (currentGridPos.x <= -4 && step.x < 0)
+                if (currentGridPos.x <= -3 && step.x < 0)
                 {
                     step.x = 0;
                 }
-                else if (currentGridPos.x >= 4.575 && step.x > 0)
+                else if (currentGridPos.x >= 4 && step.x > 0)
                 {
                     step.x = 0;
                 }
@@ -75,7 +79,7 @@ public class ControllerGridSetup : MonoBehaviour
             {
                 step.y = (int)Mathf.Sign(moveInput.y);
                 //Debug.Log("Step y: " + step.y);
-                if (currentGridPos.y <= -4.575 && step.y < 0)
+                if (currentGridPos.y <= -3 && step.y < 0)
                 {
                     step.y = 0;
                 }
@@ -106,9 +110,9 @@ public class ControllerGridSetup : MonoBehaviour
         // 2. Get the exact center of that cell (accounts for cell size AND cell gap)
         transform.position = unityGrid.GetCellCenterWorld(cellPosition);
 
-        //// GetCellCenterWorld ensures the cursor centers on the tile regardless of cell size
-        //Vector3Int cellPos = new Vector3Int(currentGridPos.x, currentGridPos.y, 0);
-        //transform.position = unityGrid.GetCellCenterWorld(cellPos);
+        // row and column on the board (only part of this script that isn't universal)
+        row = currentGridPos.x + 4;
+        column = currentGridPos.y + 3;
     }
 
     private void SelectCurrentTile()

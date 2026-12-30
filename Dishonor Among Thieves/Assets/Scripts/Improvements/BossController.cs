@@ -6,6 +6,8 @@ public class BossController : MonoBehaviour, ITurnTaker
     public string enemyName = "Goblin Boss";
     public string DisplayName => enemyName;
     public int health = 20;
+    public int[] row = new int[2];
+    public int[] column = new int[2];
 
     private Controller_TurnManager turnManager;
 
