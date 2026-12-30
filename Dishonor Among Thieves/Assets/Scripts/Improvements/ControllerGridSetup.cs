@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class ControllerGridSetup : MonoBehaviour
 {
     [Header("Grid References")]
-    [SerializeField] private Grid unityGrid;
+    [SerializeField] public Grid unityGrid;
     [SerializeField] private Vector2Int currentGridPos;
 
     [Header("Input Settings")]
@@ -13,6 +13,7 @@ public class ControllerGridSetup : MonoBehaviour
 
     public int row;
     public int column;
+    public InputAction input;
 
     private Vector2 moveInput;
     private float nextMoveTime;
@@ -45,7 +46,7 @@ public class ControllerGridSetup : MonoBehaviour
     {
         if (context.performed)
         {
-            SelectCurrentTile();
+            //SelectCurrentTile();
         }
     }
 
@@ -111,14 +112,37 @@ public class ControllerGridSetup : MonoBehaviour
         transform.position = unityGrid.GetCellCenterWorld(cellPosition);
 
         // row and column on the board (only part of this script that isn't universal)
-        row = currentGridPos.x + 4;
-        column = currentGridPos.y + 3;
+        row = currentGridPos.y + 4;
+        column = currentGridPos.x + 4;
     }
 
-    private void SelectCurrentTile()
+    public int[] SelectCurrentTile()
     {
-        Debug.Log($"Selected Grid Cell: {currentGridPos}");
-        // Trigger unit selection, tile highlighting, or pathfinding here
+        int[] square = new int[2];
+        square[0] = row;
+        square[1] = column;
+        //Debug.Log($"Selected Grid Cell: Row {square[0]}, Column {square[1]}");
+        return square;
+    }
+
+    public void NextPlayer(int playerIndex)
+    {
+        switch (playerIndex)
+        {
+            case 0:
+                currentGridPos = new Vector2Int(-4, 3);
+                break;
+            case 1:
+                currentGridPos = new Vector2Int(4, 3);
+                break;
+            case 2:
+                currentGridPos = new Vector2Int(4, -3);
+                break;
+            case 3:
+                currentGridPos = new Vector2Int(-4, -3);
+                break;
+        }
+        
     }
 }
 

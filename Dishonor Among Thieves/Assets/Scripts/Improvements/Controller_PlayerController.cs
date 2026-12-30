@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -8,22 +9,25 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
     public string playerName = "";
     public string DisplayName => playerName;
     public int health;
+    public int movementRange;
     public int row;
     public int column;
 
     protected bool isMyTurn = false;
     protected Controller_TurnManager controllerTurnManager;
     protected BossController boss;
+    protected ControllerGridSetup gridCursor;
 
-    [SerializeField] private GameObject firstSlotButton;
     protected Animator myAnimator;
 
     void Awake() => controllerTurnManager = FindFirstObjectByType<Controller_TurnManager>();
 
     public void StartTurn()
     {
+        movementRange = 50;
         isMyTurn = true;
         boss = controllerTurnManager.roundEndEnemy;
+        gridCursor = controllerTurnManager.gridCursor;
         // Enable visual indicator / UI controls
         Debug.Log("MY TURN");
         myAnimator = GetComponent<Animator>();
@@ -32,7 +36,7 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
     public void EndTurn()
     {
         isMyTurn = false;
-        controllerTurnManager.AdvanceTurn();
+        // TODO: Add the end turn animation call
         // Disable visual indicator / UI controls
     }
 
@@ -40,92 +44,77 @@ public class Controller_PlayerController : MonoBehaviour, ITurnTaker
     {
         if (!isMyTurn || !context.performed) return;
 
-        // Perform move/attack logic...
-        // TODO :: make a method for pressing the pass button in turn manager
         controllerTurnManager.AdvanceTurn();
     }
 
-    public void OnMove(InputAction.CallbackContext ctx)
+    public void OnMove()
     {
-        if (!isMyTurn || !ctx.performed)
+        int[] tile = gridCursor.SelectCurrentTile();
+
+        if ((tile[0] == 4 || tile[0] == 5) && (tile[1] == 4 || tile[1] == 5))
+        {
+            return;
+        }
+        else if (GameEquations.CheckIfOccupied(controllerTurnManager.coOpPlayers, tile[0], tile[1]) != -1)
         {
             return;
         }
 
-        Vector2 move = ctx.ReadValue<Vector2>();
-        float moveStraight = Mathf.Max(move.x, move.y);
+        if ((Mathf.Abs(tile[0] - row) + Mathf.Abs(tile[1] - column)) < movementRange)
+        {
+            Vector3Int cellPosition = gridCursor.unityGrid.WorldToCell(new Vector3(tile[1] - 4, tile[0] - 4, transform.position.z));
 
-
+            // 2. Get the exact center of that cell (accounts for cell size AND cell gap)
+            transform.position = gridCursor.unityGrid.GetCellCenterWorld(cellPosition);
+            row = tile[0];
+            column = tile[1];
+        }
+        controllerTurnManager.moving = false;
     }
 
     // made here cause they all do the same thing
-    public void OnBasicAttack(InputAction.CallbackContext ctx)
+    public void OnBasicAttack()
     {
-        if (!isMyTurn || !ctx.performed)
+        Debug.Log("Attacking");
+        int[] tile = gridCursor.SelectCurrentTile();
+        if (row == tile[0] && column == tile[1])
         {
+            Debug.Log("Attacking itself");
             return;
         }
 
-        Ray ray = Camera.main.ScreenPointToRay(new Vector2(Mouse.current.position.x.ReadValue(), Mouse.current.position.y.ReadValue()));
-        RaycastHit hit;
-
-        //Debug.Log("Attacking");
-        if (Physics.Raycast(ray, out hit, 100f))
+        int playerDamaged = GameEquations.CheckIfOccupied(controllerTurnManager.coOpPlayers, tile[0], tile[1]);
+        // if any player
+        if (playerDamaged >= 0)
         {
-            // mouse clicked on a square to attack a player
-            if (hit.collider.CompareTag("boardSquare"))
-            {
-                TileScript tile = hit.collider.gameObject.GetComponent<TileScript>();
-
-                if (row == tile.row && column == tile.column)
-                {
-                    return;
-                }
-
-                int playerDamaged = GameEquations.CheckIfOccupied(controllerTurnManager.coOpPlayers, tile.row, tile.column);
-                // if any player
-                if (playerDamaged >= 0)
-                {
-                    controllerTurnManager.PlayerHitPlayer(1, playerDamaged);
-                    myAnimator.SetTrigger("Basic");
-                }
-                // if boss
-                else if (tile.isBossSquare)
-                {
-                    controllerTurnManager.PlayerHitBoss(1);
-                    myAnimator.SetTrigger("Basic");
-                }
-                // hit nothing
-                else
-                {
-                    return;
-                }
-            }
-
+            Debug.Log("Attacking player");
+            controllerTurnManager.PlayerHitPlayer(1, playerDamaged);
+            myAnimator.SetTrigger("Basic");
         }
+        // if boss
+        else if ((tile[0] == 4 || tile[0] == 5) && (tile[1] == 4 || tile[1] == 5))
+        {
+            Debug.Log("Attacking boss");
+            controllerTurnManager.PlayerHitBoss(1);
+            myAnimator.SetTrigger("Basic");
+        }
+        // hit nothing
+        else
+        {
+            Debug.Log("Attacking nothing");
+            return;
+        }
+        controllerTurnManager.basicAttacking = false;
     }
 
     // make this in the inherited script for each character
-    public virtual void OnSpecialAttack(InputAction.CallbackContext ctx)
+    public virtual void OnSpecialAttack()
     {
-        if (!isMyTurn || !ctx.performed)
-        {
-            return;
-        }
+
 
     }
 
-    public void OnActionBar(InputAction.CallbackContext ctx)
-    {
-        if (!isMyTurn || !ctx.performed )
-        {
-            return;
-        }
-
-        controllerTurnManager.OnActionSelect = true;
-        EventSystem.current.SetSelectedGameObject(null);
-        EventSystem.current.SetSelectedGameObject(firstSlotButton);
-    }
+    
 }
 
 

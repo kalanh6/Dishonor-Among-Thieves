@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class Controller_TurnManager : MonoBehaviour
 {
@@ -7,14 +9,49 @@ public class Controller_TurnManager : MonoBehaviour
     public List<Controller_PlayerController> coOpPlayers; // Player 1, Player 2, etc.
     public BossController roundEndEnemy;     // The AI enemy at the end of the round
     public bool OnActionSelect = false;
+    public ControllerGridSetup gridCursor;
 
     private List<ITurnTaker> turnOrder = new List<ITurnTaker>();
     private int currentTurnIndex = 0;
+
+    // what action is currently happening
+    [SerializeField] private GameObject firstSlotButton;
+    private InputAction interactAction;
+    private bool hasInteracted;
+    public bool moving = false;
+    public bool basicAttacking = false;
+    public bool specialAttacking = false;
 
     void Start()
     {
         BuildTurnOrder();
         StartCurrentTurn();
+        interactAction = InputSystem.actions.FindAction("Attack");
+    }
+
+    private void Update()
+    {
+        hasInteracted = interactAction.WasPressedThisFrame();
+
+        if (hasInteracted)
+        {
+            
+            if (moving)
+            {
+                Debug.Log("Moving!");
+                coOpPlayers[currentTurnIndex].OnMove();
+            }
+            else if (basicAttacking)
+            {
+                Debug.Log("Basic Atk!");
+                coOpPlayers[currentTurnIndex].OnBasicAttack();
+            }
+            else if (specialAttacking)
+            {
+                Debug.Log("Special Atk!");
+                coOpPlayers[currentTurnIndex].OnSpecialAttack();
+            }
+        }
     }
 
     void BuildTurnOrder()
@@ -44,12 +81,57 @@ public class Controller_TurnManager : MonoBehaviour
     public void AdvanceTurn()
     {
         turnOrder[currentTurnIndex].EndTurn();
+        gridCursor.NextPlayer(currentTurnIndex);
 
-        // Check win/loss conditions here (e.g., if enemy HP <= 0 or all players dead)
-
-        // Advance to next combatant; wraps back to Player 1 after the AI enemy finishes
         currentTurnIndex = (currentTurnIndex + 1) % turnOrder.Count;
         StartCurrentTurn();
+    }
+
+    public void OnActionBar()
+    {
+        if (OnActionSelect == false)
+        {
+            OnActionSelect = true;
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSlotButton);
+            ActionDeselect();
+        }
+        else
+        {
+            OnActionSelect = false;
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+
+    }
+
+    public void ActionSelect(string actionName)
+    {
+        switch (actionName)
+        {
+            case "Move":
+                moving = true;
+                basicAttacking = false;
+                specialAttacking = false;
+                break;
+            case "Basic":
+                basicAttacking = true;
+                moving = false;
+                specialAttacking = false;
+                break;
+            case "Special":
+                specialAttacking = true;
+                moving = false;
+                basicAttacking = false;
+                break;
+        }
+        OnActionBar();
+    }
+
+    public void ActionDeselect()
+    {
+        moving = true;
+        basicAttacking = true;
+        specialAttacking = true;
     }
 
     public void PlayerHitBoss(int damage)

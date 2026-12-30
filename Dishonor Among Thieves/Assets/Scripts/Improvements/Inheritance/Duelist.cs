@@ -11,9 +11,9 @@ public class Duelist : Controller_PlayerController
     }
 
     // Update is called once per frame
-    public override void OnSpecialAttack(InputAction.CallbackContext ctx)
+    public override void OnSpecialAttack()
     {
-        base.OnSpecialAttack(ctx);
+        base.OnSpecialAttack();
 
         Ray ray = Camera.main.ScreenPointToRay(new Vector2(Mouse.current.position.x.ReadValue(), Mouse.current.position.y.ReadValue()));
         RaycastHit hit;
